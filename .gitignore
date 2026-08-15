@@ -1,0 +1,8 @@
+# Local reference and generation sources (not part of the public site)
+.agents/
+atlas_assets/
+referans html dosyaları/*.html
+viaserica_video_photo_chapters/*.html
+
+# Local QA artifacts
+.qa-screenshots/

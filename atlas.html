@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#02080d">
+  <title>AMO | ATLAS — Cultural Memory Infrastructure</title>
+  <meta name="description" content="AMO Atlas — Anadolu Modern’s proprietary Cultural Memory Infrastructure for design intelligence.">
+  <!-- Google Analytics GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65XJE64XW0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-65XJE64XW0');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="referans%20html%20dosyaları/amo_logo_sign.svg">
+  <style>
+    :root {
+      --atlas-black: #02080d;
+      --atlas-midnight: #03040a;
+      --atlas-navy: #061722;
+      --pearl: #e8eef8;
+      --pearl-soft: rgba(232, 238, 248, 0.72);
+      --pearl-faint: rgba(232, 238, 248, 0.11);
+      --gold: #f5db9e;
+      --gold-deep: #d4af37;
+      --gold-hi: #f5db9e;
+      --blue-grey: #7e858a;
+      --title: 'Cinzel', Georgia, serif;
+      --body: 'Jost', Arial, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --vs-parchment: #ECE0C7;
+      --vs-camel: #C19C78;
+      --vs-ink-black: #0B0607;
+      --text-primary: #EDE8DC;
+      --gold-light: #f5db9e;
+      --ff-title: 'Cinzel', Georgia, serif;
+      --ff-body: 'Jost', Arial, sans-serif;
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --top-h: 80px;
+      --footer-h: 57px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    html { background: var(--atlas-black); }
+    body {
+      color: var(--pearl);
+      background: var(--atlas-black);
+      font-family: var(--body);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, .chapter-deck:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .top-bar {
+      --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: fixed;
+      z-index: 500;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--top-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(28px, 5vw, 56px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+      background: linear-gradient(180deg, rgba(7, 8, 13, 0.96), rgba(7, 8, 13, 0.82));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .top-bar__logo {
+      display: block;
+      width: auto;
+      height: 23px;
+      line-height: 0;
+    }
+    .top-bar__logo svg {
+      display: block;
+      width: auto;
+      height: 100%;
+      overflow: visible;
+    }
+    .top-bar__logo .amo-t,
+    .top-bar__logo .amo-m {
+      fill: url(#amoMetal);
+      stroke: url(#amoMetal);
+      stroke-width: 0.45px;
+      vector-effect: non-scaling-stroke;
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .btn-back {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border: none;
+      color: var(--text-primary);
+      background: transparent;
+      font-family: var(--ff-body);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .28em;
+      opacity: .78;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .3s var(--ease-luxury), opacity .3s var(--ease-luxury);
+    }
+    .btn-back:hover { color: var(--gold-light); opacity: 1; }
+    .btn-back__arrow { font-size: 11px; transition: transform .3s var(--ease-luxury); }
+    .btn-back:hover .btn-back__arrow { transform: translateX(-4px); }
+    .gate__footer {
+      --border: rgba(180, 150, 80, .15);
+      --text-secondary: #9A9589;
+      --ease-portal: cubic-bezier(.16, 1, .3, 1);
+      --gold-dim: #8A6F34;
+      position: fixed;
+      z-index: 499;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: var(--footer-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 56px 14px;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fade-up 1s var(--ease-portal) 1.1s forwards;
+    }
+    .gate__footer-note, .gate__footer-copy { margin: 0; padding: 0; font-family: var(--ff-body); font-size: 9px; font-weight: 500; letter-spacing: .3em; line-height: 1.6; text-align: center; text-transform: uppercase; }
+    .gate__footer-note {
+      background: linear-gradient(90deg, var(--gold-dim) 0%, var(--gold-light) 30%, var(--gold-light) 50%, var(--gold-light) 70%, var(--gold-dim) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gate-footer-gold-shimmer 5s linear infinite;
+    }
+    .gate__footer-copy { color: var(--text-secondary); opacity: .72; }
+
+    @keyframes gate-footer-gold-shimmer { 0% { background-position: 220% center; } 100% { background-position: 0% center; } }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .chapter-shell {
+      position: fixed;
+      z-index: 1;
+      inset: var(--top-h) 0 var(--footer-h);
+      overflow: hidden;
+      background: var(--atlas-black);
+    }
+    .chapter-deck {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      touch-action: pan-x;
+      cursor: grab;
+    }
+    .chapter-deck::-webkit-scrollbar { display: none; }
+    .chapter-deck.is-dragging { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none; }
+    .chapter {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      isolation: isolate;
+    }
+
+    .chapter-ui {
+      position: fixed;
+      z-index: 40;
+      left: clamp(22px, 4vw, 54px);
+      right: clamp(22px, 4vw, 54px);
+      bottom: calc(var(--footer-h) + 18px);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      pointer-events: none;
+    }
+    .chapter-ui__number { min-width: 45px; color: #3f7fa8; font-family: var(--ff-title); font-size: 10px; font-weight: 500; letter-spacing: 0.20em; }
+    .chapter-ui__track { position: relative; flex: 1; height: 1px; background: rgba(36, 94, 134, 0.38); }
+    .chapter-ui__progress { position: absolute; inset: 0 auto 0 0; width: 20%; background: #245e86; box-shadow: 0 0 8px rgba(36, 94, 134, 0.28); transform-origin: left; transition: width 700ms var(--ease-luxury); }
+    .chapter-ui__nav { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .chapter-ui__dot {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .chapter-ui__dot::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: rgba(47, 105, 145, 0.62); transition: transform 400ms var(--ease-luxury), background 400ms ease; }
+    .chapter-ui__dot.is-active::before { background: #3477a2; box-shadow: 0 0 7px rgba(52, 119, 162, 0.34); transform: scale(2); }
+    .chapter {
+      background:
+        radial-gradient(circle at 68% 42%, rgba(8, 43, 62, 0.42), transparent 36%),
+        linear-gradient(140deg, var(--atlas-midnight), var(--atlas-black) 58%, #020c13);
+    }
+    .chapter::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 34%, rgba(1, 4, 7, 0.65) 100%);
+    }
+    .chapter--frame { background: #000; }
+
+    .atlas-bg-canvas {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+    #chapter-2,
+    #chapter-4,
+    #chapter-5 {
+      background: #02080d;
+    }
+    #chapter-2::before,
+    #chapter-4::before,
+    #chapter-5::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(232, 238, 248, 0.023) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 238, 248, 0.023) 1px, transparent 1px),
+        linear-gradient(rgba(126, 160, 178, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126, 160, 178, 0.012) 1px, transparent 1px);
+      background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+      mask-image: radial-gradient(ellipse 82% 76% at var(--atlas-grid-x, 50%) var(--atlas-grid-y, 50%), black 0 42%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 76% at var(--atlas-grid-x, 50%) var(--atlas-grid-y, 50%), black 0 42%, transparent 86%);
+    }
+    #chapter-2 { --atlas-grid-x: 31%; --atlas-grid-y: 47%; }
+    #chapter-4 { --atlas-grid-x: 62%; --atlas-grid-y: 55%; }
+    #chapter-5 { --atlas-grid-x: 74%; --atlas-grid-y: 48%; }
+    .atlas-system-line {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(245, 219, 158, 0.1), transparent);
+      box-shadow: 0 0 12px rgba(245, 219, 158, 0.16);
+    }
+    .atlas-kicker {
+      margin: 0 0 15px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .atlas-title {
+      margin: 0;
+      color: var(--pearl);
+      font-family: var(--title);
+      font-size: clamp(32px, 4.5vw, 72px);
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    .atlas-subtitle {
+      margin: 17px 0 0;
+      color: var(--pearl-soft);
+      font-family: var(--title);
+      font-size: clamp(15px, 1.45vw, 24px);
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      line-height: 1.45;
+    }
+    .atlas-copy {
+      color: rgba(232, 238, 248, 0.64);
+      font-size: clamp(13px, 1vw, 16px);
+      line-height: 1.72;
+      text-wrap: pretty;
+    }
+    .atlas-copy p { margin: 0; }
+    .atlas-copy p + p { margin-top: 12px; }
+    .atlas-panel {
+      border: 1px solid rgba(232, 238, 248, 0.09);
+      border-top-color: rgba(245, 219, 158, 0.3);
+      background: linear-gradient(145deg, rgba(6, 23, 34, 0.62), rgba(2, 8, 13, 0.42));
+      box-shadow: inset 0 1px rgba(245, 219, 158, 0.035), 0 25px 70px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+    .atlas-label {
+      color: var(--blue-grey);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.29em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .chapter--hero { background: #03040a; }
+    .atlas-hero-bg-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .atlas-hero-stage {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      container-type: size;
+      color: rgb(var(--hero-pearl));
+      font-family: 'Cinzel', Georgia, serif;
+      pointer-events: none;
+      --hero-pearl: 232, 238, 248;
+      --hero-pearl-2: 168, 186, 214;
+      --hero-gold: 232, 192, 106;
+      --hero-gold-hi: 245, 219, 158;
+    }
+    .atlas-hero-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    .atlas-hero-stage #type-layer { position: absolute; inset: 0; z-index: 6; color: rgb(var(--hero-pearl)); text-align: center; pointer-events: none; }
+    .atlas-hero-stage .type-zone { position: absolute; left: 50%; width: min(94cqw, 167.111cqh); transform: translateX(-50%); }
+    .atlas-hero-stage #title { top: calc(50% + min(9.45cqw, 16.8cqh)); }
+    .atlas-hero-stage #title .title-inner {
+      position: relative;
+      display: inline-block;
+      color: rgb(var(--hero-pearl));
+      font-size: min(5.5cqw, 9.778cqh);
+      font-weight: 600;
+      letter-spacing: min(0.30cqw, 0.533cqh);
+      line-height: 1;
+      opacity: 0;
+      clip-path: inset(0 50% 0 50%);
+      text-shadow: 0 0 min(0.42cqw, 0.747cqh) rgba(var(--hero-pearl), 0.46), 0 0 min(2.6cqw, 4.622cqh) rgba(var(--hero-gold-hi), 0.14);
+      will-change: clip-path, filter, letter-spacing, opacity;
+    }
+    .atlas-hero-stage #title .title-word { color: inherit; }
+    .atlas-hero-stage #title .axis-light {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 0.5em;
+      background: linear-gradient(90deg, transparent 4%, rgba(var(--hero-gold-hi), 0.28) 34%, rgba(var(--hero-pearl), 0.55) 50%, rgba(var(--hero-gold-hi), 0.28) 66%, transparent 96%);
+      filter: blur(min(0.28cqw, 0.498cqh));
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .atlas-hero-stage #title .title-divider {
+      position: relative;
+      display: inline-block;
+      width: 3px;
+      height: 0.88em;
+      margin: 0 0.46em;
+      border-radius: 2px;
+      background: linear-gradient(180deg, transparent 0%, rgba(var(--hero-pearl), 0.92) 16%, rgb(var(--hero-pearl)) 50%, rgba(var(--hero-pearl), 0.92) 84%, transparent 100%);
+      box-shadow: 0 0 min(0.40cqw, 0.711cqh) rgba(var(--hero-pearl), 0.45), 0 0 min(0.95cqw, 1.689cqh) rgba(var(--hero-gold-hi), 0.16);
+      vertical-align: -0.12em;
+    }
+    .atlas-hero-stage #title .divider-aura {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2.4em;
+      height: 1.6em;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(var(--hero-gold-hi), 0.55) 0%, rgba(var(--hero-gold), 0.22) 40%, rgba(var(--hero-gold), 0) 74%);
+      filter: blur(min(0.18cqw, 0.32cqh));
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.6);
+      will-change: opacity, transform;
+    }
+    .atlas-hero-stage #title .gate {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(46cqw, 81.778cqh);
+      height: min(0.16cqw, 0.284cqh);
+      background: linear-gradient(90deg, transparent 0%, rgba(var(--hero-pearl), 0.85) 32%, rgba(var(--hero-gold-hi), 0.98) 50%, rgba(var(--hero-pearl), 0.85) 68%, transparent 100%);
+      box-shadow: 0 0 min(1.6cqw, 2.844cqh) rgba(var(--hero-gold-hi), 0.45), 0 0 min(0.6cqw, 1.067cqh) rgba(var(--hero-pearl), 0.8);
+      opacity: 0;
+      transform: translate(-50%, -50%) scaleX(0);
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .atlas-hero-stage #statement {
+      top: calc(50% + min(15.188cqw, 27cqh));
+      color: rgba(var(--hero-pearl), 0.92);
+      font-size: min(1.86cqw, 3.307cqh);
+      font-weight: 400;
+      letter-spacing: min(0.12cqw, 0.213cqh);
+      line-height: 1.5;
+      opacity: 0;
+      text-shadow: 0 0 min(1.3cqw, 2.311cqh) rgba(var(--hero-pearl), 0.16);
+    }
+    .atlas-hero-stage #bottomline {
+      top: calc(50% + min(18.788cqw, 33.4cqh));
+      color: rgba(var(--hero-gold-hi), 0.84);
+      font-size: min(1.56cqw, 2.773cqh);
+      font-weight: 500;
+      letter-spacing: min(0.10cqw, 0.178cqh);
+      line-height: 1.4;
+      opacity: 0;
+      text-shadow: 0 0 min(1cqw, 1.778cqh) rgba(var(--hero-gold), 0.16);
+    }
+    .atlas-hero-stage #vignette {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      background: radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2, 3, 8, 0.42) 80%, rgba(1, 2, 5, 0.94) 100%);
+      pointer-events: none;
+    }
+    .atlas-hero-stage #grain { position: absolute; z-index: 7; inset: 0; display: block; width: 100%; height: 100%; opacity: 0.045; mix-blend-mode: soft-light; pointer-events: none; }
+    .atlas-explore-cue {
+      position: absolute;
+      z-index: 4;
+      right: clamp(28px, 5vw, 64px);
+      bottom: clamp(54px, 7vh, 76px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #3f7fa8;
+      font-family: var(--body);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .atlas-explore-cue__line {
+      position: relative;
+      width: 64px;
+      height: 1px;
+      overflow: hidden;
+      background: rgba(36, 94, 134, 0.38);
+    }
+    .atlas-explore-cue__line::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: #245e86;
+      transform: translateX(-100%);
+      animation: atlas-cue-travel 2.6s var(--ease-luxury) infinite;
+    }
+    .atlas-explore-cue__arrow { font-size: 15px; letter-spacing: 0; }
+    @keyframes atlas-cue-travel {
+      0% { transform: translateX(-100%); }
+      50%, 100% { transform: translateX(100%); }
+    }
+
+    .infrastructure {
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(390px, 0.78fr);
+      gap: clamp(42px, 7vw, 116px);
+      align-items: center;
+      padding: clamp(45px, 7vh, 82px) clamp(46px, 8vw, 140px) calc(var(--footer-h) + 28px);
+    }
+    .chapter-ii-main-heading {
+      position: relative;
+      z-index: 5;
+      top: auto;
+      left: auto;
+      width: 100%;
+      margin: 0 0 clamp(12px, 1.7vh, 18px);
+      color: #f5db9e;
+      font-family: var(--ff-title);
+      font-size: clamp(18px, 2.05vw, 31px);
+      font-weight: 400;
+      letter-spacing: 0.055em;
+      line-height: 1;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transform: none;
+      pointer-events: none;
+    }
+    .infrastructure__declaration { max-width: 760px; }
+    .infrastructure__declaration .atlas-system-line { width: min(370px, 72%); margin: 27px 0 25px; }
+    .infrastructure__side { display: grid; gap: 18px; align-self: center; }
+    .infrastructure__panel {
+      position: relative;
+      overflow: visible;
+      padding: clamp(22px, 2.6vw, 36px);
+      border-color: rgba(245, 219, 158, 0.22);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(8, 137, 186, 0.14), transparent 54%),
+        linear-gradient(135deg, rgba(14, 29, 49, 0.94), rgba(8, 19, 34, 0.88));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px rgba(0, 0, 0, 0.22);
+    }
+    .infrastructure__panel::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(245, 219, 158, 0));
+      opacity: 0.72;
+    }
+    .infrastructure__panel .atlas-label { color: var(--gold); }
+    .infrastructure__system,
+    .infrastructure__category {
+      margin: 17px 0 0;
+      color: var(--pearl);
+      font-family: var(--body);
+      font-size: clamp(10px, calc(0.56vw + 4px), 12.5px);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    #chapter-2 .atlas-copy,
+    #chapter-2 .infrastructure__system,
+    #chapter-2 .infrastructure__category { letter-spacing: 0.025em; }
+
+    .geometry-chapter {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      justify-items: center;
+      align-items: center;
+      height: 100%;
+      padding: clamp(22px, 3vh, 34px) clamp(28px, 5vw, 84px) calc(var(--footer-h) + 18px);
+      gap: clamp(12px, 2vh, 22px);
+    }
+    .geometry-chapter__heading {
+      width: min(1040px, 100%);
+      text-align: center;
+    }
+    .geometry-chapter__kicker,
+    .geometry-chapter__main-title,
+    .geometry-chapter__heritage p,
+    .geometry-chapter__info p { margin: 0; }
+    .geometry-chapter__kicker {
+      color: var(--pearl);
+      font-family: var(--body);
+      font-size: clamp(7px, 0.58vw, 9px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .geometry-chapter__main-title {
+      margin-top: clamp(8px, 1.2vh, 13px);
+      color: var(--gold);
+      font-family: var(--title);
+      font-size: clamp(18px, 2.05vw, 31px);
+      font-weight: 400;
+      letter-spacing: 0.055em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .geometry-chapter__heritage {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 9px;
+      margin-top: clamp(9px, 1.25vh, 14px);
+      font-family: var(--body);
+      text-transform: uppercase;
+    }
+    .geometry-chapter__heritage-label {
+      color: var(--gold);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+    }
+    .geometry-chapter__heritage-title {
+      color: var(--gold);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+    }
+    .geometry-chapter__heritage-intro {
+      margin: clamp(8px, 1.1vh, 12px) 0 0;
+      color: rgba(232, 238, 248, 0.64);
+      font-family: var(--body);
+      font-size: clamp(10px, 1vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .geometry-chapter__module {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(1160px, 100%);
+      min-width: 0;
+      align-self: center;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    #chapter-3 .geometry-chapter__ambient {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0.72;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse 104% 78% at 50% 50%,
+          rgba(226, 200, 122, 0.24) 0%,
+          rgba(193, 156, 120, 0.17) 22%,
+          rgba(154, 95, 63, 0.095) 44%,
+          rgba(98, 64, 46, 0.04) 64%,
+          rgba(2, 8, 13, 0) 82%
+        ),
+        radial-gradient(
+          ellipse 138% 108% at 50% 54%,
+          rgba(226, 200, 122, 0.12) 0%,
+          rgba(193, 156, 120, 0.085) 36%,
+          rgba(154, 95, 63, 0.035) 58%,
+          rgba(2, 8, 13, 0) 80%
+        ),
+        radial-gradient(
+          ellipse 172% 132% at 50% 52%,
+          rgba(2, 8, 13, 0) 0%,
+          rgba(2, 8, 13, 0.16) 58%,
+          rgba(2, 8, 13, 0.52) 88%,
+          rgba(2, 8, 13, 0.76) 100%
+        );
+    }
+    #chapter-3 .geometry-chapter__ambient::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background:
+        radial-gradient(
+          ellipse 70% 42% at 50% 43%,
+          rgba(245, 219, 158, 0.24) 0%,
+          rgba(226, 200, 122, 0.12) 42%,
+          rgba(2, 8, 13, 0) 78%
+        ),
+        radial-gradient(
+          ellipse 112% 64% at 50% 55%,
+          rgba(226, 200, 122, 0.18) 0%,
+          rgba(193, 156, 120, 0.085) 44%,
+          rgba(2, 8, 13, 0) 84%
+        ),
+        radial-gradient(
+          ellipse 84% 54% at 50% 67%,
+          rgba(193, 156, 120, 0.13) 0%,
+          rgba(154, 95, 63, 0.06) 46%,
+          rgba(2, 8, 13, 0) 80%
+        );
+      opacity: 0.62;
+      transform: translate3d(0, 0, 0) scale(1);
+      transform-origin: center;
+      animation: atlas-geometry-ambient-breathe 24s ease-in-out infinite;
+    }
+    #chapter-3 .geometry-chapter { position: relative; z-index: 1; }
+    .geometry-states {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(14px, 1.7vw, 28px);
+      width: 100%;
+    }
+    .geometry-state-card {
+      position: relative;
+      min-width: 0;
+      overflow: visible;
+      padding: clamp(14px, 1.45vw, 22px) clamp(10px, 1.3vw, 19px) clamp(13px, 1.2vw, 18px);
+      border: 1px solid rgba(245, 219, 158, 0.22);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(8, 137, 186, 0.14), transparent 54%),
+        linear-gradient(135deg, rgba(14, 29, 49, 0.94), rgba(8, 19, 34, 0.88));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+    .geometry-state-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.72;
+    }
+    .geometry-state-card::after {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 8px;
+      height: 8px;
+      border-right: 1px solid rgba(245, 219, 158, 0.32);
+      border-bottom: 1px solid rgba(245, 219, 158, 0.32);
+      content: '';
+    }
+    .geometry-state-card__name,
+    .geometry-state-card__state {
+      margin: 0;
+      font-family: var(--body);
+      font-weight: 300;
+      line-height: 1.45;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .geometry-state-card__name {
+      color: var(--pearl);
+      font-size: clamp(8px, 0.64vw, 10px);
+      letter-spacing: 0.18em;
+    }
+    .geometry-state-card__stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1;
+      margin: clamp(5px, 0.8vh, 9px) auto 3px;
+      perspective: 1000px;
+    }
+    .geometry-state-card__stage::after { content: none; }
+    .geometry-state-card__stage svg {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 108%;
+      height: 108%;
+      overflow: visible;
+      shape-rendering: geometricPrecision;
+    }
+    .geometry-state-card__motion-root {
+      filter: drop-shadow(0 0 10px rgba(245, 219, 158, 0.4));
+      transform-box: view-box;
+      transform-origin: 200px 200px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .geometry-motion-ready .geometry-state-card__motion-root { animation: geometry-artistic-motion 24s linear infinite; }
+    .geometry-state-card__state {
+      color: var(--pearl);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+    }
+    .geometry-chapter__info {
+      width: min(980px, 100%);
+      padding-top: clamp(10px, 1.5vh, 16px);
+      border-top: 1px solid rgba(245, 219, 158, 0.13);
+      text-align: center;
+    }
+    .geometry-chapter__info-copy {
+      color: var(--pearl);
+      font-family: var(--body);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .geometry-states__footer {
+      margin-top: 14px;
+      color: var(--gold);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    @keyframes geometry-artistic-motion {
+      0% { transform: rotateX(10deg) rotateY(-10deg) rotateZ(0deg); }
+      50% { transform: rotateX(-5deg) rotateY(15deg) rotateZ(180deg) scale(1.05); }
+      100% { transform: rotateX(10deg) rotateY(-10deg) rotateZ(360deg); }
+    }
+    @keyframes atlas-geometry-ambient-breathe {
+      0%, 100% { opacity: 0.58; transform: translate3d(0, 0, 0) scale(1); }
+      50% { opacity: 0.72; transform: translate3d(0, -2px, 0) scale(1.012); }
+    }
+
+    .workflow {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      gap: clamp(14px, 2vh, 22px);
+      padding: clamp(24px, 3.5vh, 40px) clamp(40px, 6vw, 104px) calc(var(--footer-h) + 22px);
+    }
+    .workflow__header {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .workflow__eyebrow,
+    .workflow__title,
+    .workflow__intro { margin: 0; }
+    .workflow__eyebrow {
+      color: var(--gold);
+      font-family: var(--body);
+      font-size: clamp(7px, 0.58vw, 9px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .workflow__title {
+      margin-top: clamp(8px, 1.1vh, 12px);
+      color: var(--gold);
+      font-family: var(--title);
+      font-size: clamp(24px, 3vw, 48px);
+      font-weight: 400;
+      letter-spacing: 0.065em;
+      line-height: 1.04;
+    }
+    .workflow__intro {
+      max-width: 760px;
+      margin: clamp(9px, 1.3vh, 14px) auto 0;
+      color: rgba(232, 238, 248, 0.68);
+      font-family: var(--body);
+      font-size: clamp(10px, 0.8vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.035em;
+      line-height: 1.5;
+    }
+    .workflow__rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.25vw, 18px);
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+    .workflow-step {
+      position: relative;
+      min-width: 0;
+      padding: clamp(16px, 1.8vw, 25px);
+      overflow: visible;
+      border: 1px solid rgba(245, 219, 158, 0.22);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(8, 137, 186, 0.14), transparent 54%),
+        linear-gradient(135deg, rgba(14, 29, 49, 0.94), rgba(8, 19, 34, 0.88));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .workflow-step::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.72;
+    }
+    .workflow-step__number,
+    .workflow-step__title,
+    .workflow-step__text { font-family: var(--body); }
+    .workflow-step__number { color: var(--gold); font-size: 8px; font-weight: 400; letter-spacing: 0.22em; }
+    .workflow-step__title { margin: 10px 0 7px; color: var(--pearl); font-size: clamp(11px, 0.9vw, 14px); font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; }
+    .workflow-step__text { margin: 0; color: rgba(232, 238, 248, 0.68); font-size: clamp(9px, 0.72vw, 11px); font-weight: 300; letter-spacing: 0.025em; line-height: 1.55; overflow-wrap: break-word; white-space: normal; }
+    .workflow__principles {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 1.8fr;
+      gap: clamp(10px, 1.25vw, 18px);
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+    .workflow__principle {
+      position: relative;
+      padding: clamp(15px, 1.5vw, 22px);
+      border: 1px solid rgba(245, 219, 158, 0.12);
+      background: linear-gradient(150deg, rgba(7, 24, 37, 0.7), rgba(2, 8, 13, 0.38));
+      box-shadow: inset 0 1px rgba(245, 219, 158, 0.045);
+    }
+    .workflow__principle-title,
+    .workflow__principle p,
+    .workflow__principle-question,
+    .workflow__principle-list { font-family: var(--body); }
+    .workflow__principle-title {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(7px, 0.56vw, 9px);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .workflow__principle p {
+      margin: 8px 0 0;
+      color: rgba(232, 238, 248, 0.76);
+      font-size: clamp(9px, 0.68vw, 10.5px);
+      font-weight: 300;
+      letter-spacing: 0.025em;
+      line-height: 1.5;
+    }
+    .workflow__principle-question {
+      margin: 9px 0 0;
+      color: var(--pearl);
+      font-size: clamp(8px, 0.62vw, 10px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+    .workflow__principle-list {
+      margin: 7px 0 0;
+      padding-left: 15px;
+      color: rgba(232, 238, 248, 0.7);
+      font-size: clamp(7.5px, 0.57vw, 9px);
+      font-weight: 300;
+      letter-spacing: 0.015em;
+      line-height: 1.42;
+    }
+    .workflow__principle-list li + li { margin-top: 3px; }
+
+    #chapter-4 .workflow {
+      grid-template-rows: auto auto auto auto;
+      align-content: start;
+      gap: clamp(12px, 1.7vh, 19px);
+      padding-top: clamp(28px, 5.4vh, 58px);
+    }
+    #chapter-4 .workflow__header { width: min(1040px, 100%); }
+    #chapter-4 .workflow__eyebrow {
+      color: var(--pearl);
+      font-family: var(--title);
+      font-size: clamp(18px, 2.05vw, 31px);
+      font-weight: 400;
+      letter-spacing: 0.055em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    #chapter-4 .workflow__intro {
+      margin-top: clamp(8px, 1.1vh, 12px);
+      color: rgba(232, 238, 248, 0.64);
+      font-size: clamp(10px, 1vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    #chapter-4 .workflow__statement-card {
+      position: relative;
+      width: min(920px, 100%);
+      margin: 2px auto clamp(9px, 1.2vh, 14px);
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: center;
+    }
+    #chapter-4 .workflow__statement-card::before { content: none; }
+    #chapter-4 .workflow__title {
+      margin: 0;
+      font-size: clamp(18px, 2.05vw, 31px);
+      letter-spacing: 0.055em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    #chapter-4 .workflow-step__number,
+    #chapter-4 .workflow-step__title,
+    #chapter-4 .workflow-step__text {
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+    }
+    #chapter-4 .workflow-step__title { margin: 9px 0 7px; color: var(--pearl); }
+    #chapter-4 .workflow-step__text {
+      color: rgba(232, 238, 248, 0.76);
+      font-size: clamp(10px, 1vw, 13px);
+      letter-spacing: 0.04em;
+      line-height: 1.65;
+    }
+    #chapter-4 .workflow-step__icon {
+      position: relative;
+      display: block;
+      width: 42px;
+      height: 42px;
+      margin: 0 0 11px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(245, 219, 158, 0.2));
+    }
+    #chapter-4 .workflow-step__icon::before,
+    #chapter-4 .workflow-step__icon::after,
+    #chapter-4 .workflow-step__icon > span {
+      position: absolute;
+      display: block;
+      content: '';
+    }
+    #chapter-4 .workflow-step__icon--explore::before {
+      inset: 4px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    #chapter-4 .workflow-step__icon--explore::after {
+      top: 14px;
+      left: 14px;
+      width: 14px;
+      height: 14px;
+      border: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow-step__icon--explore > span {
+      top: 19px;
+      left: 19px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #chapter-4 .workflow-step__icon--extract::before {
+      top: 7px;
+      left: 7px;
+      width: 28px;
+      height: 28px;
+      border: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow-step__icon--extract::after {
+      top: 12px;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(245, 219, 158, 0.58);
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow-step__icon--extract > span {
+      top: 19px;
+      left: 19px;
+      width: 4px;
+      height: 4px;
+      background: currentColor;
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow-step__icon--review::before {
+      top: 9px;
+      left: 4px;
+      width: 34px;
+      height: 24px;
+      border: 1px solid currentColor;
+      border-radius: 70% 18% 70% 18%;
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow-step__icon--review::after {
+      top: 15px;
+      left: 15px;
+      width: 12px;
+      height: 12px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    #chapter-4 .workflow-step__icon--review > span {
+      top: 19px;
+      left: 19px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #chapter-4 .workflow-step__icon--export::before {
+      bottom: 4px;
+      left: 4px;
+      width: 27px;
+      height: 27px;
+      border: 1px solid rgba(245, 219, 158, 0.62);
+    }
+    #chapter-4 .workflow-step__icon--export::after {
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+    }
+    #chapter-4 .workflow-step__icon--export > span {
+      top: 20px;
+      left: 11px;
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      transform: rotate(-45deg);
+      transform-origin: center;
+    }
+    #chapter-4 .workflow__principles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #chapter-4 .workflow__principle {
+      isolation: isolate;
+      min-width: 0;
+      overflow: visible;
+      border: 0;
+      border-left: 1px solid rgba(245, 219, 158, 0.52);
+      background:
+        linear-gradient(115deg, rgba(245, 219, 158, 0.045), transparent 34%),
+        linear-gradient(155deg, rgba(9, 29, 43, 0.78), rgba(2, 8, 13, 0.38));
+      box-shadow: inset 0 0 0 1px rgba(245, 219, 158, 0.075), 0 20px 48px rgba(0, 0, 0, 0.18);
+    }
+    #chapter-4 .workflow__principle::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: '';
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.72;
+    }
+    #chapter-4 .workflow__principle::after {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 5px;
+      height: 5px;
+      content: '';
+      border: 1px solid rgba(245, 219, 158, 0.5);
+      transform: rotate(45deg);
+    }
+    #chapter-4 .workflow__principle-title {
+      color: var(--gold);
+      font-size: clamp(8px, 0.64vw, 10px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      line-height: 1.45;
+    }
+    #chapter-4 .workflow__principle p {
+      color: var(--pearl);
+      font-size: clamp(10px, 1vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+    @media (min-width: 981px) {
+      #chapter-4 .workflow { padding-right: 12px; padding-left: 12px; }
+      #chapter-4 .workflow__rail,
+      #chapter-4 .workflow__principles {
+        width: min(1480px, calc(100vw - 24px));
+        gap: clamp(8px, 0.8vw, 14px);
+      }
+      #chapter-4 .workflow-step { padding-right: clamp(8px, 0.8vw, 14px); padding-left: clamp(8px, 0.8vw, 14px); }
+      #chapter-4 .workflow-step__text { white-space: normal; }
+    }
+
+    #chapter-5 .evolution {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      gap: clamp(12px, 1.7vh, 18px);
+      height: 100%;
+      padding: clamp(82px, 11vh, 106px) clamp(32px, 5vw, 82px) calc(var(--footer-h) + 18px);
+    }
+    #chapter-5 .evolution__main-heading {
+      position: absolute;
+      z-index: 2;
+      top: clamp(28px, 5.4vh, 58px);
+      left: 50%;
+      width: min(1320px, calc(100vw - clamp(48px, 8vw, 120px)));
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--ff-title);
+      font-size: clamp(18px, 2.05vw, 31px);
+      font-weight: 400;
+      letter-spacing: 0.055em;
+      line-height: 1;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+    #chapter-5 .evolution__entry-system { width: min(920px, 100%); margin: 0 auto; text-align: center; }
+    #chapter-5 .evolution__section-title,
+    #chapter-5 .evolution__entry-intro,
+    #chapter-5 .evolution__entry-summary,
+    #chapter-5 .evolution-entry__label,
+    #chapter-5 .evolution-card__title,
+    #chapter-5 .evolution-card__copy,
+    #chapter-5 .commercial__label,
+    #chapter-5 .commercial__copy { margin: 0; font-family: var(--body); }
+    #chapter-5 .evolution__section-title {
+      color: var(--gold);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.29em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    #chapter-5 .evolution__entry-intro {
+      margin-top: 5px;
+      color: var(--pearl);
+      font-size: clamp(11px, 0.9vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.045em;
+      line-height: 1.55;
+    }
+    #chapter-5 .evolution__entry-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: clamp(9px, 1.3vh, 14px);
+      border-top: 1px solid rgba(245, 219, 158, 0.2);
+      border-bottom: 1px solid rgba(245, 219, 158, 0.14);
+      background: linear-gradient(90deg, rgba(8, 19, 34, 0.2), rgba(14, 29, 49, 0.56), rgba(8, 19, 34, 0.2));
+    }
+    #chapter-5 .evolution-entry {
+      position: relative;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      padding: 10px clamp(12px, 1.7vw, 22px);
+      text-align: left;
+    }
+    #chapter-5 .evolution-entry + .evolution-entry { border-left: 1px solid rgba(245, 219, 158, 0.12); }
+    #chapter-5 .evolution-entry__icon {
+      position: relative;
+      display: block;
+      width: 42px;
+      height: 42px;
+      color: var(--gold);
+    }
+    #chapter-5 .evolution-entry__icon::before,
+    #chapter-5 .evolution-entry__icon::after,
+    #chapter-5 .evolution-entry__icon span { position: absolute; content: ''; }
+    #chapter-5 .evolution-entry__icon--explore::before { inset: 6px; border: 1px solid currentColor; border-radius: 50%; box-shadow: 0 0 16px rgba(245, 219, 158, 0.12); }
+    #chapter-5 .evolution-entry__icon--explore::after { inset: 13px; border: 1px solid rgba(245, 219, 158, 0.5); border-radius: 50%; }
+    #chapter-5 .evolution-entry__icon--explore span { top: 3px; bottom: 3px; left: 50%; width: 1px; background: linear-gradient(transparent, currentColor, transparent); }
+    #chapter-5 .evolution-entry__icon--studio::before { inset: 8px; border: 1px solid currentColor; box-shadow: 0 0 15px rgba(245, 219, 158, 0.11); transform: rotate(45deg); }
+    #chapter-5 .evolution-entry__icon--studio::after { inset: 15px; border: 1px solid rgba(245, 219, 158, 0.55); transform: rotate(45deg); }
+    #chapter-5 .evolution-entry__icon--studio span { top: 50%; right: 2px; left: 2px; height: 1px; background: linear-gradient(90deg, transparent, currentColor, transparent); }
+    #chapter-5 .evolution-entry__icon--workspace::before { inset: 5px; background: currentColor; clip-path: polygon(25% 7%, 75% 7%, 100% 50%, 75% 93%, 25% 93%, 0 50%); }
+    #chapter-5 .evolution-entry__icon--workspace::after { inset: 7px; background: #0a1b2c; clip-path: polygon(25% 7%, 75% 7%, 100% 50%, 75% 93%, 25% 93%, 0 50%); }
+    #chapter-5 .evolution-entry__icon--workspace span { z-index: 1; inset: 15px; border: 1px solid rgba(245, 219, 158, 0.62); transform: rotate(45deg); }
+    #chapter-5 .evolution-entry__label { color: var(--pearl); font-size: clamp(10px, 0.82vw, 12px); font-weight: 400; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
+    #chapter-5 .evolution__entry-summary {
+      margin-top: clamp(12px, 1.7vh, 18px);
+      color: rgba(232, 238, 248, 0.82);
+      font-size: clamp(10.5px, 0.82vw, 12.5px);
+      font-weight: 300;
+      letter-spacing: 0.045em;
+      line-height: 1.55;
+      text-align: center;
+    }
+    #chapter-5 .evolution__path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); width: min(1320px, 100%); margin: 0 auto; }
+    #chapter-5 .evolution-card {
+      position: relative;
+      min-width: 0;
+      padding: clamp(17px, 1.7vw, 24px);
+      overflow: visible;
+      border-color: rgba(245, 219, 158, 0.22);
+      background: radial-gradient(circle at 100% 0%, rgba(8, 137, 186, 0.14), transparent 54%), linear-gradient(135deg, rgba(14, 29, 49, 0.94), rgba(8, 19, 34, 0.88));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 44px rgba(0, 0, 0, 0.22);
+    }
+    #chapter-5 .evolution-card::before { position: absolute; top: 0; left: 0; width: 46%; height: 1px; content: ''; background: linear-gradient(90deg, var(--gold), transparent); opacity: 0.72; }
+    #chapter-5 .evolution-card__title { color: var(--pearl); font-size: clamp(12px, 1vw, 15px); font-weight: 400; letter-spacing: 0.075em; line-height: 1.4; }
+    #chapter-5 .evolution-card__version { color: var(--gold); }
+    #chapter-5 .evolution-card__copy { margin-top: 9px; color: rgba(232, 238, 248, 0.88); font-size: clamp(12px, 0.78vw, 13px); font-weight: 300; letter-spacing: 0.035em; line-height: 1.68; }
+    #chapter-5 .evolution-card__copy + .evolution-card__copy { margin-top: 7px; }
+    #chapter-5 .commercial {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(18px, 2.6vw, 36px);
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      padding: 10px clamp(14px, 2vw, 24px);
+      border-top: 1px solid rgba(245, 219, 158, 0.2);
+      border-bottom: 1px solid rgba(245, 219, 158, 0.1);
+      background: rgba(8, 19, 34, 0.34);
+    }
+    #chapter-5 .commercial__label { color: var(--gold); font-size: 8px; font-weight: 500; letter-spacing: 0.25em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; }
+    #chapter-5 .commercial__copy { color: rgba(232, 238, 248, 0.86); font-size: clamp(9.5px, 0.7vw, 11.5px); font-weight: 300; letter-spacing: 0.055em; line-height: 1.5; text-align: right; }
+
+    :is(#chapter-2, #chapter-3, #chapter-4, #chapter-5) .atlas-reveal {
+      opacity: 0;
+      translate: 0 10px;
+      filter: blur(2px);
+      transition:
+        opacity 900ms var(--ease-luxury),
+        translate 960ms var(--ease-luxury),
+        filter 760ms var(--ease-luxury);
+    }
+    :is(#chapter-2, #chapter-3, #chapter-4, #chapter-5).is-active.is-reveal-ready .atlas-reveal {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+
+    @media (max-width: 980px) {
+      .infrastructure { grid-template-columns: 1fr 0.78fr; gap: 34px; padding-right: 42px; padding-left: 42px; }
+      .geometry-chapter { padding-right: 26px; padding-left: 26px; gap: 18px; }
+      .workflow, .evolution { padding-right: 42px; padding-left: 42px; }
+      .workflow__header { gap: 34px; }
+      .evolution { gap: 42px; }
+    }
+
+    @media (min-width: 721px) and (max-height: 680px) {
+      .infrastructure { padding-top: clamp(36px, 5.5vh, 44px); }
+    }
+
+    @media (max-width: 720px) {
+      :root { --top-h: 70px; --footer-h: 52px; }
+      .top-bar { padding: 0 28px; }
+      .gate__footer { padding: 10px 32px 12px; gap: 4px; }
+      .chapter-deck { touch-action: pan-x pan-y; }
+      .chapter { height: 100%; overflow-y: auto; overscroll-behavior-y: contain; }
+      .atlas-title { font-size: clamp(28px, 9.6vw, 44px); }
+      .atlas-subtitle { font-size: 14px; }
+      .atlas-copy { font-size: 12px; line-height: 1.6; }
+      .infrastructure, .geometry-chapter, .workflow, .evolution { min-height: 100%; height: auto; padding: 30px 20px calc(var(--footer-h) + 26px); }
+      .infrastructure { grid-template-columns: 1fr; gap: 25px; align-content: start; padding-top: 76px; }
+      .chapter-ii-main-heading { top: auto; width: 100%; margin-bottom: 12px; font-size: clamp(15px, 4.6vw, 23px); letter-spacing: 0.035em; line-height: 1.12; white-space: normal; }
+      .infrastructure__side { grid-template-columns: 1fr; gap: 10px; }
+      .infrastructure__panel { padding: 17px; }
+      .geometry-chapter { grid-template-rows: auto auto auto; align-content: start; gap: 20px; }
+      .geometry-chapter__main-title { font-size: clamp(10px, 3vw, 15px); letter-spacing: 0.035em; }
+      .geometry-chapter__heritage { flex-direction: column; align-items: center; gap: 4px; }
+      .geometry-chapter__heritage-intro { font-size: 9px; }
+      .geometry-chapter__module { min-height: 0; overflow: visible; padding: 0; }
+      .geometry-states { grid-template-columns: 1fr; gap: 14px; }
+      .geometry-state-card { width: 100%; max-width: 410px; margin: 0 auto; padding: 18px 15px 15px; }
+      .geometry-state-card__stage { width: min(100%, 310px); margin-top: 7px; }
+      .geometry-chapter__info { padding-top: 14px; }
+      .geometry-states__footer { margin-top: 14px; }
+      .workflow { grid-template-rows: auto auto auto; align-content: start; gap: 18px; }
+      .workflow__title { font-size: clamp(24px, 8vw, 36px); }
+      .workflow__intro { margin-top: 10px; }
+      .workflow__rail { grid-template-columns: 1fr; gap: 10px; }
+      .workflow-step { padding: 18px 16px; }
+      .workflow__principles { grid-template-columns: 1fr; }
+      #chapter-4 .workflow { grid-template-rows: auto auto auto auto; gap: 16px; padding-top: 24px; }
+      #chapter-4 .workflow__eyebrow { font-size: clamp(15px, 4.6vw, 23px); white-space: normal; }
+      #chapter-4 .workflow__title { font-size: clamp(14px, 4.2vw, 21px); white-space: normal; }
+      #chapter-4 .workflow__rail { grid-template-columns: 1fr; }
+      #chapter-4 .workflow__principles { grid-template-columns: 1fr; gap: 10px; }
+      .evolution { grid-template-columns: 1fr; align-content: start; gap: 24px; }
+      .entry-points { margin-top: 18px; }
+      .evolution__path { gap: 9px; }
+      .evolution-card { margin-left: 34px; padding: 15px 17px; }
+      .evolution__path::before { left: 8px; }
+      .evolution-card::before { left: -32px; }
+      .evolution-card__copy { font-size: 10px; }
+      .commercial { margin: 10px 0 0 34px; font-size: 7px; }
+      .closing { margin-top: 16px; font-size: 14px; }
+      .chapter-ui { left: 20px; right: 20px; bottom: calc(var(--footer-h) + 10px); gap: 10px; }
+      .chapter-ui__number { min-width: 42px; font-size: 10px; }
+      .chapter-ui__nav { gap: 1px; }
+      .chapter-ui__dot { width: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      .top-bar { padding-right: 20px; padding-left: 20px; }
+      .top-bar__logo { height: 21px; }
+    }
+
+    @media (max-width: 720px) {
+      #chapter-5 .evolution {
+        grid-template-rows: auto auto auto;
+        align-content: start;
+        gap: 16px;
+        min-height: 100%;
+        height: auto;
+        padding: 88px 20px calc(var(--footer-h) + 30px);
+      }
+      #chapter-5 .evolution__main-heading {
+        top: 20px;
+        width: calc(100vw - 42px);
+        font-size: clamp(15px, 4.6vw, 23px);
+        letter-spacing: 0.035em;
+        line-height: 1.18;
+        white-space: normal;
+      }
+      #chapter-5 .evolution__entry-grid { grid-template-columns: 1fr; }
+      #chapter-5 .evolution-entry { grid-template-columns: 42px minmax(0, 1fr); padding: 9px 14px; }
+      #chapter-5 .evolution-entry + .evolution-entry { border-top: 1px solid rgba(245, 219, 158, 0.1); border-left: 0; }
+      #chapter-5 .evolution-entry__icon { width: 38px; height: 38px; }
+      #chapter-5 .evolution__entry-summary { margin-top: 16px; }
+      #chapter-5 .evolution__path { grid-template-columns: 1fr; gap: 11px; }
+      #chapter-5 .evolution-card { margin: 0; padding: 18px 17px; }
+      #chapter-5 .evolution-card__title { font-size: 13px; }
+      #chapter-5 .evolution-card__copy { font-size: 12px; line-height: 1.66; }
+      #chapter-5 .commercial { grid-template-columns: 1fr; gap: 6px; margin: 0 auto; padding: 11px 14px; }
+      #chapter-5 .commercial__label,
+      #chapter-5 .commercial__copy { text-align: center; }
+      #chapter-5 .commercial__copy { font-size: 10.5px; line-height: 1.65; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 1ms !important; animation-delay: 0ms !important; }
+      :is(#chapter-2, #chapter-3, #chapter-4, #chapter-5) .atlas-reveal { transition: none !important; }
+      #chapter-3 .geometry-state-card__motion-root { animation: none !important; }
+      #chapter-3 .geometry-chapter__ambient::before { animation: none !important; }
+      .atlas-explore-cue__line::after { animation: none !important; transform: none; }
+    }
+  </style>
+</head>
+<body>
+<header class="top-bar" role="banner">
+    <a class="top-bar__logo" href="amo-landing.html" aria-label="Anadolu Modern home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484.18 51.82" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Anadolu Modern">
+        <defs>
+          <linearGradient id="amoMetal" gradientUnits="userSpaceOnUse" x1="-1258" y1="26" x2="484" y2="26">
+            <stop offset="0%"   stop-color="#1C0E00"/>
+            <stop offset="5%"   stop-color="#5C3A10"/>
+            <stop offset="10%"  stop-color="#966020"/>
+            <stop offset="17%"  stop-color="#BF9040"/>
+            <stop offset="23%"  stop-color="#D8B85A"/>
+            <stop offset="30%"  stop-color="#EDD890"/>
+            <stop offset="35%"  stop-color="#FAF2C8"/>
+            <stop offset="40%"  stop-color="#EAD878"/>
+            <stop offset="48%"  stop-color="#C8A040"/>
+            <stop offset="56%"  stop-color="#906818"/>
+            <stop offset="62%"  stop-color="#A87C28"/>
+            <stop offset="68%"  stop-color="#CCAA50"/>
+            <stop offset="74%"  stop-color="#E8D888"/>
+            <stop offset="78%"  stop-color="#F5EEB8"/>
+            <stop offset="83%"  stop-color="#D4B050"/>
+            <stop offset="89%"  stop-color="#8A6020"/>
+            <stop offset="94%"  stop-color="#4A2C08"/>
+            <stop offset="100%" stop-color="#1C0E00"/>
+            <animate attributeName="x1" values="-1258;-188;-188;-1258" keyTimes="0;0.4;0.6;1" dur="20s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.46 0.45 0.94;0 0 1 1;0.25 0.46 0.45 0.94"/>
+            <animate attributeName="x2" values="484;1554;1554;484" keyTimes="0;0.4;0.6;1" dur="20s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.46 0.45 0.94;0 0 1 1;0.25 0.46 0.45 0.94"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <path class="amo-t" d="M7.1,42.88c-2.15-1.25-3.85-2.94-5.1-5.07-1.25-2.13-1.88-4.43-1.88-6.89s.63-4.76,1.88-6.89c1.25-2.13,2.95-3.82,5.1-5.07,2.15-1.25,4.48-1.88,6.98-1.88s4.95.67,7.21,2.02c2.27,1.35,3.85,3.1,4.75,5.25v-6.63h1.88v26.39h-1.88v-6.57c-1.06,2.19-2.69,3.94-4.9,5.25-2.21,1.31-4.57,1.96-7.07,1.96s-4.83-.63-6.98-1.88ZM20.18,41.44c1.84-1.11,3.29-2.6,4.37-4.46,1.07-1.86,1.61-3.88,1.61-6.07s-.55-4.16-1.64-6.04c-1.1-1.88-2.56-3.37-4.4-4.49-1.84-1.11-3.83-1.67-5.98-1.67s-4.15.57-6.01,1.7c-1.86,1.13-3.34,2.64-4.46,4.52-1.11,1.88-1.67,3.89-1.67,6.04s.56,4.15,1.67,6.01c1.11,1.86,2.61,3.34,4.49,4.46,1.88,1.11,3.89,1.67,6.04,1.67s4.14-.56,5.98-1.67Z"/>
+          <path class="amo-t" d="M37.36,17.72h1.88v5.86c.86-1.95,2.33-3.53,4.4-4.72,2.07-1.19,4.36-1.79,6.86-1.79,3.24,0,5.82,1.03,7.71,3.08,1.9,2.05,2.84,4.92,2.84,8.59v15.36h-1.88v-15.36c0-3.17-.77-5.63-2.32-7.39-1.55-1.76-3.7-2.64-6.48-2.64-2.03,0-3.9.46-5.6,1.38-1.7.92-3.05,2.18-4.05,3.78-1,1.6-1.5,3.42-1.5,5.45v14.78h-1.88v-26.39Z"/>
+          <path class="amo-t" d="M75.95,42.88c-2.15-1.25-3.85-2.94-5.1-5.07-1.25-2.13-1.88-4.43-1.88-6.89s.63-4.76,1.88-6.89c1.25-2.13,2.95-3.82,5.1-5.07,2.15-1.25,4.48-1.88,6.98-1.88s4.95.67,7.21,2.02c2.27,1.35,3.85,3.1,4.75,5.25v-6.63h1.88v26.39h-1.88v-6.57c-1.06,2.19-2.69,3.94-4.9,5.25-2.21,1.31-4.57,1.96-7.07,1.96s-4.83-.63-6.98-1.88ZM89.03,41.44c1.84-1.11,3.29-2.6,4.37-4.46,1.07-1.86,1.61-3.88,1.61-6.07s-.55-4.16-1.64-6.04c-1.1-1.88-2.56-3.37-4.4-4.49-1.84-1.11-3.83-1.67-5.98-1.67s-4.15.57-6.01,1.7c-1.86,1.13-3.34,2.64-4.46,4.52-1.11,1.88-1.67,3.89-1.67,6.04s.56,4.15,1.67,6.01c1.11,1.86,2.61,3.34,4.49,4.46,1.88,1.11,3.89,1.67,6.04,1.67s4.14-.56,5.98-1.67Z"/>
+          <path class="amo-t" d="M111.64,42.88c-2.13-1.25-3.82-2.93-5.07-5.04-1.25-2.11-1.88-4.42-1.88-6.92s.63-4.81,1.88-6.92c1.25-2.11,2.94-3.79,5.07-5.04,2.13-1.25,4.47-1.88,7.01-1.88s4.81.66,7.04,1.96c2.23,1.31,3.87,3.02,4.93,5.13V.12h1.88v43.98h-1.88v-6.39c-1.17,2.11-2.86,3.81-5.07,5.1-2.21,1.29-4.51,1.94-6.89,1.94-2.54,0-4.88-.63-7.01-1.88ZM124.6,41.44c1.86-1.11,3.34-2.6,4.46-4.46,1.11-1.86,1.67-3.86,1.67-6.01s-.56-4.16-1.67-6.04c-1.11-1.88-2.6-3.38-4.46-4.52-1.86-1.13-3.86-1.7-6.01-1.7s-4.14.56-5.98,1.67c-1.84,1.11-3.3,2.61-4.4,4.49-1.1,1.88-1.64,3.89-1.64,6.04s.54,4.21,1.61,6.07c1.08,1.86,2.54,3.34,4.4,4.46,1.86,1.11,3.86,1.67,6.01,1.67s4.15-.56,6.01-1.67Z"/>
+          <path class="amo-t" d="M147.26,43.08c-2.15-1.31-3.83-3.05-5.04-5.22-1.21-2.17-1.82-4.52-1.82-7.07s.62-4.83,1.85-6.98c1.23-2.15,2.91-3.86,5.04-5.13,2.13-1.27,4.51-1.91,7.13-1.91s4.94.64,7.07,1.91c2.13,1.27,3.8,2.98,5.01,5.13,1.21,2.15,1.82,4.48,1.82,6.98s-.59,5.01-1.76,7.18-2.81,3.89-4.9,5.16c-2.09,1.27-4.49,1.91-7.18,1.91s-5.06-.66-7.21-1.96ZM160.58,41.7c1.84-1.13,3.27-2.65,4.31-4.54,1.04-1.9,1.55-3.98,1.55-6.25s-.53-4.3-1.58-6.22c-1.06-1.92-2.5-3.44-4.34-4.57-1.84-1.13-3.87-1.7-6.1-1.7s-4.27.58-6.13,1.73c-1.86,1.15-3.32,2.69-4.4,4.6-1.08,1.92-1.61,3.99-1.61,6.22s.54,4.29,1.61,6.19c1.08,1.9,2.54,3.41,4.4,4.54,1.86,1.13,3.92,1.7,6.19,1.7s4.26-.57,6.1-1.7Z"/>
+          <path class="amo-t" d="M181.22,43.38c-1.52-.84-2.74-2.02-3.64-3.55-.9-1.53-1.35-3.23-1.35-5.1V.12h1.88v34.6c0,1.56.36,2.97,1.08,4.22.72,1.25,1.71,2.24,2.96,2.96,1.25.72,2.62,1.08,4.11,1.08v1.64c-1.84,0-3.52-.42-5.04-1.26Z"/>
+          <path class="amo-t" d="M197.37,41.7c-2.01-2.03-3.02-4.91-3.02-8.62v-15.36h1.88v15.36c0,3.21.85,5.68,2.55,7.42,1.7,1.74,4.1,2.61,7.18,2.61,1.88,0,3.6-.42,5.16-1.26,1.56-.84,2.79-2.02,3.69-3.55.9-1.52,1.35-3.26,1.35-5.22v-15.36h1.88v26.39h-1.88v-4.93c-.9,1.64-2.25,2.98-4.05,4.02-1.8,1.04-3.85,1.55-6.16,1.55-3.71,0-6.58-1.02-8.59-3.05Z"/>
+          <path class="amo-t" d="M292.05,17.72h1.88v3.99c1.8-3.09,4.69-4.63,8.68-4.63,1.92,0,3.58.54,4.98,1.61,1.41,1.08,2.38,2.69,2.93,4.84.51-1.92,1.63-3.47,3.37-4.66,1.74-1.19,3.7-1.79,5.89-1.79,2.85,0,5.06.83,6.63,2.49,1.56,1.66,2.35,4.02,2.35,7.07v17.48h-1.88v-17.48c0-2.46-.64-4.4-1.91-5.81-1.27-1.41-2.94-2.11-5.01-2.11-1.56,0-3.01.38-4.34,1.14-1.33.76-2.38,1.79-3.17,3.08s-1.17,2.72-1.17,4.28v16.89h-1.88v-16.42c0-2.81-.67-5.01-1.99-6.6-1.33-1.58-3.05-2.38-5.16-2.38-1.41,0-2.75.35-4.02,1.06-1.27.7-2.31,1.65-3.11,2.84-.8,1.19-1.2,2.49-1.2,3.9v17.59h-1.88v-26.39Z"/>
+          <path class="amo-t" d="M343.54,43.08c-2.15-1.31-3.83-3.05-5.04-5.22-1.21-2.17-1.82-4.52-1.82-7.07s.62-4.83,1.85-6.98c1.23-2.15,2.91-3.86,5.04-5.13,2.13-1.27,4.51-1.91,7.13-1.91s4.94.64,7.07,1.91c2.13,1.27,3.8,2.98,5.01,5.13,1.21,2.15,1.82,4.48,1.82,6.98s-.59,5.01-1.76,7.18c-1.17,2.17-2.81,3.89-4.9,5.16-2.09,1.27-4.49,1.91-7.18,1.91s-5.06-.66-7.21-1.96ZM356.85,41.7c1.84-1.13,3.27-2.65,4.31-4.54,1.04-1.9,1.55-3.98,1.55-6.25s-.53-4.3-1.58-6.22c-1.06-1.92-2.5-3.44-4.34-4.57-1.84-1.13-3.87-1.7-6.1-1.7s-4.27.58-6.13,1.73c-1.86,1.15-3.32,2.69-4.4,4.6-1.08,1.92-1.61,3.99-1.61,6.22s.54,4.29,1.61,6.19c1.08,1.9,2.54,3.41,4.4,4.54,1.86,1.13,3.92,1.7,6.19,1.7s4.26-.57,6.1-1.7Z"/>
+          <path class="amo-t" d="M377.94,42.88c-2.13-1.25-3.82-2.93-5.07-5.04-1.25-2.11-1.88-4.42-1.88-6.92s.63-4.81,1.88-6.92c1.25-2.11,2.94-3.79,5.07-5.04,2.13-1.25,4.47-1.88,7.01-1.88s4.81.66,7.04,1.96c2.23,1.31,3.87,3.02,4.93,5.13V.12h1.88v43.98h-1.88v-6.39c-1.17,2.11-2.86,3.81-5.07,5.1-2.21,1.29-4.51,1.94-6.89,1.94-2.54,0-4.88-.63-7.01-1.88ZM390.9,41.44c1.86-1.11,3.34-2.6,4.46-4.46,1.11-1.86,1.67-3.86,1.67-6.01s-.56-4.16-1.67-6.04c-1.11-1.88-2.6-3.38-4.46-4.52-1.86-1.13-3.86-1.7-6.01-1.7s-4.14.56-5.98,1.67c-1.84,1.11-3.3,2.61-4.4,4.49-1.1,1.88-1.64,3.89-1.64,6.04s.54,4.21,1.61,6.07c1.08,1.86,2.54,3.34,4.4,4.46,1.86,1.11,3.86,1.67,6.01,1.67s4.15-.56,6.01-1.67Z"/>
+          <path class="amo-t" d="M426.88,41.59c1.84-1.06,3.36-2.5,4.57-4.34v2.99c-1.45,1.6-3.03,2.77-4.75,3.49-1.72.72-3.68,1.08-5.86,1.08-2.42,0-4.7-.65-6.83-1.94-2.13-1.29-3.83-3.01-5.1-5.16-1.27-2.15-1.91-4.44-1.91-6.86,0-2.62.63-4.97,1.88-7.07,1.25-2.09,2.96-3.72,5.13-4.9,2.17-1.17,4.58-1.76,7.24-1.76,4.07,0,7.53,1.6,10.38,4.81l-18.41,18.18c1.29,1.06,2.54,1.83,3.75,2.32,1.21.49,2.58.73,4.11.73,2.03,0,3.97-.53,5.81-1.58ZM412.1,39.01l17.18-17.07c-1.29-1.13-2.54-1.94-3.75-2.43-1.21-.49-2.66-.73-4.34-.73-2.38,0-4.51.52-6.36,1.55-1.86,1.04-3.31,2.45-4.37,4.25-1.06,1.8-1.58,3.83-1.58,6.1,0,3.25,1.07,6.02,3.23,8.33Z"/>
+          <path class="amo-t" d="M439.54,17.72h1.88v6.1c.78-1.91,1.93-3.42,3.43-4.52,1.5-1.09,3.22-1.64,5.13-1.64,1.21,0,2.44.25,3.69.76v2.17c-1.13-.86-2.4-1.29-3.81-1.29s-2.77.43-4.08,1.29c-1.31.86-2.37,2.01-3.17,3.46-.8,1.45-1.2,2.99-1.2,4.63v15.42h-1.88v-26.39Z"/>
+          <path class="amo-t" d="M460.36,17.72h1.88v5.86c.86-1.95,2.33-3.53,4.4-4.72,2.07-1.19,4.36-1.79,6.86-1.79,3.24,0,5.81,1.03,7.71,3.08,1.9,2.05,2.84,4.92,2.84,8.59v15.36h-1.88v-15.36c0-3.17-.77-5.63-2.32-7.39-1.54-1.76-3.7-2.64-6.48-2.64-2.03,0-3.9.46-5.6,1.38-1.7.92-3.05,2.18-4.05,3.78-1,1.6-1.5,3.42-1.5,5.45v14.78h-1.88v-26.39Z"/>
+        </g>
+        <g>
+          <path class="amo-m" d="M254.69,35.65l2.56-.4s3.41,2,1.03,7.09c0,0-1.57,2.83,1.09,6.56,0,0,1.12,1.49,1.99,1.9l-6.44,1.03s-3.66-5.68-.72-8.73c0,0,3.72-3.87.49-7.44Z"/>
+          <path class="amo-m" d="M258.45,34.78l2.21-1.36s3.92.54,3.66,6.16c0,0-.37,3.22,3.52,5.64,0,0,1.61.95,2.56.99l-5.56,3.42s-5.55-3.84-4-7.79c0,0,1.96-5-2.39-7.06Z"/>
+          <path class="amo-m" d="M261.64,32.45l1.48-2.13s3.8-1.08,5.82,4.17c0,0,.95,3.1,5.48,3.75,0,0,1.85.22,2.74-.12l-3.72,5.37s-6.62-1.29-6.78-5.53c0,0-.21-5.37-5.02-5.51Z"/>
+          <path class="amo-m" d="M263.56,29.36l.57-2.53s3.12-2.44,6.96,1.67c0,0,2.04,2.51,6.49,1.41,0,0,1.8-.49,2.49-1.15l-1.43,6.37s-6.62,1.3-8.36-2.56c0,0-2.21-4.89-6.72-3.21Z"/>
+          <path class="amo-m" d="M264.14,25.56l-.44-2.55s1.95-3.45,7.07-1.12c0,0,2.84,1.54,6.53-1.18,0,0,1.48-1.14,1.86-2.02l1.12,6.44s-5.62,3.74-8.71.84c0,0-3.91-3.68-7.43-.39Z"/>
+          <path class="amo-m" d="M263.24,21.85l-1.37-2.2s.5-3.93,6.11-3.72c0,0,3.21.34,5.6-3.57,0,0,.93-1.62.96-2.57l3.47,5.53s-3.78,5.6-7.74,4.08c0,0-5.01-1.92-7.03,2.46Z"/>
+          <path class="amo-m" d="M261.07,18.82l-2.11-1.5s-1.05-3.82,4.21-5.79c0,0,3.1-.92,3.79-5.46,0,0,.24-1.85-.1-2.75l5.33,3.77s-1.34,6.62-5.57,6.75c0,0-5.36.16-5.54,4.98Z"/>
+          <path class="amo-m" d="M257.83,16.83l-2.53-.55s-2.45-3.11,1.62-6.98c0,0,2.49-2.06,1.36-6.51,0,0-.5-1.8-1.16-2.49l6.37,1.39s1.35,6.62-2.5,8.39c0,0-4.87,2.24-3.16,6.75Z"/>
+          <path class="amo-m" d="M254.15,16.22l-2.55.42s-3.42-1.98-1.06-7.09c0,0,1.56-2.83-1.12-6.55,0,0-1.13-1.49-2-1.89l6.44-1.06s3.69,5.66.76,8.73c0,0-3.71,3.88-.46,7.44Z"/>
+          <path class="amo-m" d="M250.47,17.06l-2.21,1.35s-3.92-.55-3.65-6.16c0,0,.38-3.21-3.51-5.65,0,0-1.61-.95-2.56-.99l5.56-3.41s5.55,3.85,3.99,7.8c0,0-1.97,5,2.38,7.07Z"/>
+          <path class="amo-m" d="M250.88,35.02l2.52.6s2.39,3.16-1.76,6.95c0,0-2.53,2.01-1.49,6.48,0,0,.47,1.81,1.11,2.51l-6.35-1.51s-1.21-6.65,2.67-8.34c0,0,4.92-2.15,3.3-6.68Z"/>
+          <path class="amo-m" d="M247.64,32.92l2.07,1.56s.94,3.85-4.37,5.67c0,0-3.12.83-3.94,5.35,0,0-.29,1.85.02,2.75l-5.22-3.92s1.53-6.58,5.76-6.59c0,0,5.36-.01,5.68-4.82Z"/>
+          <path class="amo-m" d="M245.53,29.85l1.33,2.22s-.57,3.92-6.18,3.61c0,0-3.21-.4-5.66,3.47,0,0-.96,1.6-1.01,2.56l-3.37-5.6s3.88-5.53,7.81-3.94c0,0,4.97,2.01,7.07-2.33Z"/>
+          <path class="amo-m" d="M244.69,26.13l.4,2.56s-2.01,3.41-7.08,1c0,0-2.82-1.59-6.55,1.07,0,0-1.49,1.12-1.9,1.98l-1.01-6.45s5.68-3.65,8.72-.69c0,0,3.85,3.74,7.43.52Z"/>
+          <path class="amo-m" d="M245.44,22.27l-.67,2.5s-3.21,2.31-6.89-1.94c0,0-1.94-2.59-6.43-1.66,0,0-1.82.42-2.54,1.05l1.67-6.31s6.67-1.04,8.26,2.89c0,0,2.02,4.98,6.59,3.47Z"/>
+          <path class="amo-m" d="M247.47,19.18l-1.56,2.07s-3.84.93-5.65-4.4c0,0-.82-3.13-5.33-3.97,0,0-1.84-.3-2.74.01l3.93-5.21s6.57,1.56,6.56,5.8c0,0,0,5.37,4.79,5.71Z"/>
+        </g>
+      </svg>
+    </a>
+    <a href="amo-landing.html" class="btn-back" aria-label="Back to Anadolu Modern">
+      <span class="btn-back__arrow">←</span> Back
+    </a>
+  </header>
+
+    <main class="chapter-shell" aria-label="AMO Atlas chapters">
+      <div class="chapter-deck" id="chapter-deck" tabindex="0" aria-label="Five chapter horizontal experience">
+        <section class="chapter chapter--frame chapter--hero is-active" id="chapter-1" data-chapter="1" aria-label="Chapter I — Atlas UNESCO cinematic declaration">
+          <canvas class="atlas-hero-bg-canvas" id="atlas-hero-bg-canvas" aria-hidden="true"></canvas>
+          <div class="atlas-hero-stage" id="stage">
+            <canvas id="field" aria-hidden="true"></canvas>
+            <div id="type-layer">
+              <div id="title" class="type-zone">
+                <span class="gate"></span>
+                <span class="title-inner"><span class="axis-light" aria-hidden="true"></span><span class="title-word">ATLAS</span><span class="title-divider" aria-hidden="true"><span class="divider-aura"></span></span><span class="title-word">UNESCO</span></span>
+              </div>
+              <div id="statement" class="type-zone">The world's cultural heritage, structured for design intelligence.</div>
+              <div id="bottomline" class="type-zone">From World Heritage to Creative Production Intelligence</div>
+            </div>
+            <div id="vignette" aria-hidden="true"></div>
+            <svg id="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <filter id="gf"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>
+              <rect width="100%" height="100%" filter="url(#gf)"/>
+            </svg>
+          </div>
+          <div class="atlas-explore-cue" aria-hidden="true">
+            <span>Scroll to explore</span>
+            <span class="atlas-explore-cue__line"></span>
+            <span class="atlas-explore-cue__arrow">→</span>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-2" data-chapter="2" aria-labelledby="chapter-ii-title">
+          <canvas class="atlas-bg-canvas" aria-hidden="true"></canvas>
+          <div class="infrastructure">
+            <div class="infrastructure__declaration atlas-reveal">
+              <div class="chapter-ii-main-heading atlas-reveal">AMO | ATLAS</div>
+              <h1 class="atlas-title" id="chapter-ii-title">Cultural Memory Infrastructure</h1>
+              <div class="atlas-system-line" aria-hidden="true"></div>
+              <div class="atlas-copy">
+                <p>AMO Atlas is Anadolu Modern’s proprietary Global Cultural Memory Infrastructure.</p>
+                <p>It structures the world’s cultural memory through architecture, motifs, rituals, forms, proportions, craft, symbols, materials and civilization layers.</p>
+                <p>Atlas is not a product design tool.<br>It extracts reusable geometric memory data from cultural sources and prepares it for design intelligence, architecture, research and future creative systems.</p>
+                <p>Global heritage sources, architectural fragments, symbols, forms, motifs and rituals become cultural data for creative production.</p>
+              </div>
+            </div>
+            <aside class="infrastructure__side atlas-reveal atlas-reveal--2">
+              <div class="atlas-panel infrastructure__panel">
+                <div class="atlas-label">System Line</div>
+                <p class="infrastructure__system">Cultural Sources → Geometry → Metadata → Memory → Design Intelligence</p>
+              </div>
+              <div class="atlas-panel infrastructure__panel">
+                <div class="atlas-label">Category</div>
+                <p class="infrastructure__category">Cultural Memory Infrastructure · Cultural Data Intelligence · Cultural Form &amp; Source Metadata Platform</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-3" data-chapter="3" aria-labelledby="chapter-iii-title">
+          <div class="geometry-chapter__ambient" aria-hidden="true"></div>
+          <div class="geometry-chapter">
+            <div class="geometry-chapter__heading atlas-reveal">
+              <p class="geometry-chapter__kicker">Live Geometry Module</p>
+              <h1 class="geometry-chapter__main-title" id="chapter-iii-title">AMO Atlas — Cultural Geometry Translation</h1>
+              <p class="geometry-chapter__heritage-intro">Global cultural heritage becomes structured data for design intelligence.</p>
+              <div class="geometry-chapter__heritage">
+                <p class="geometry-chapter__heritage-label">Cultural Heritage:</p>
+                <p class="geometry-chapter__heritage-title">Hagia Sophia / Central Dome Geometry</p>
+              </div>
+            </div>
+            <div class="geometry-chapter__module atlas-reveal atlas-reveal--2">
+              <section class="geometry-states" aria-label="Central dome geometry states">
+                <article class="geometry-state-card">
+                  <h2 class="geometry-state-card__name">Original Geometry</h2>
+                  <div class="geometry-state-card__stage" id="atlas-geometry-state-1"></div>
+                  <p class="geometry-state-card__state">State I</p>
+                </article>
+                <article class="geometry-state-card">
+                  <h2 class="geometry-state-card__name">AMO Form</h2>
+                  <div class="geometry-state-card__stage" id="atlas-geometry-state-2"></div>
+                  <p class="geometry-state-card__state">State II</p>
+                </article>
+                <article class="geometry-state-card">
+                  <h2 class="geometry-state-card__name">Experimental Form</h2>
+                  <div class="geometry-state-card__stage" id="atlas-geometry-state-3"></div>
+                  <p class="geometry-state-card__state">State III</p>
+                </article>
+              </section>
+            </div>
+            <div class="geometry-chapter__info atlas-reveal atlas-reveal--3">
+              <div class="geometry-chapter__info-copy">
+                <p>ORIGINAL ARCHITECTURAL COMPOSITION: A 1:1 STRUCTURAL SURVEY OF THE 40 RIBS AND 40 ARCHED WINDOWS SUPPORTING THE CENTRAL DOME.</p>
+              </div>
+              <div class="geometry-states__footer">Proof / Basic Methodology / Radial Construction / Synchronized Motion</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-4" data-chapter="4" aria-labelledby="chapter-iv-title">
+          <canvas class="atlas-bg-canvas" aria-hidden="true"></canvas>
+          <div class="workflow">
+            <header class="workflow__header atlas-reveal">
+              <h1 class="workflow__eyebrow" id="chapter-iv-title">How Atlas Works</h1>
+              <p class="workflow__intro">Atlas begins with cultural sources and transforms them into structured form intelligence.</p>
+            </header>
+            <div class="workflow__statement-card atlas-reveal atlas-reveal--2">
+              <h2 class="workflow__title">Explore. Extract. Review. Curate.</h2>
+            </div>
+            <div class="workflow__rail" aria-label="Atlas workflow">
+              <article class="workflow-step atlas-reveal"><span class="workflow-step__icon workflow-step__icon--explore" aria-hidden="true"><span></span></span><h2 class="workflow-step__title">Explore</h2><p class="workflow-step__text">Explore cultural sources.</p></article>
+              <article class="workflow-step atlas-reveal"><span class="workflow-step__icon workflow-step__icon--extract" aria-hidden="true"><span></span></span><h2 class="workflow-step__title">Extract</h2><p class="workflow-step__text">Extract reusable geometric memory.</p></article>
+              <article class="workflow-step atlas-reveal"><span class="workflow-step__icon workflow-step__icon--review" aria-hidden="true"><span></span></span><h2 class="workflow-step__title">Review</h2><p class="workflow-step__text">Review through AI, AMO and expert validation.</p></article>
+              <article class="workflow-step atlas-reveal"><span class="workflow-step__icon workflow-step__icon--export" aria-hidden="true"><span></span></span><h2 class="workflow-step__title">Export</h2><p class="workflow-step__text">Output Layer:<br>Cultural Geometry Package · Pattern Memory Package · Source Metadata</p></article>
+            </div>
+            <div class="workflow__principles atlas-reveal atlas-reveal--3">
+              <article class="workflow__principle">
+                <h2 class="workflow__principle-title">Key UX Principle</h2>
+                <p>Explore cultural memory.<br>Extract reusable form intelligence.</p>
+              </article>
+              <article class="workflow__principle">
+                <h2 class="workflow__principle-title">Key Data Principle</h2>
+                <p>AI Parsed → AMO Reviewed → Expert Verified → AMO Curated</p>
+              </article>
+              <article class="workflow__principle">
+                <h2 class="workflow__principle-title">Core System Principles</h2>
+                <p>Atlas is not a product design tool.<br>Atlas is a cultural memory infrastructure.<br>It transforms cultural resources into geometric, visual, symbolic and structural data.</p>
+              </article>
+              <article class="workflow__principle">
+                <h2 class="workflow__principle-title">Cultural Authority</h2>
+                <p>It is open to global contributions, but it is not an uncontrolled open archive.<br>The final cultural authority does not belong to AI.<br>It belongs to AMO curation and expert validation.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-5" data-chapter="5" aria-labelledby="chapter-v-title">
+          <canvas class="atlas-bg-canvas" aria-hidden="true"></canvas>
+          <div class="evolution">
+            <h1 class="evolution__main-heading atlas-reveal" id="chapter-v-title">From Cultural Heritage to Design Intelligence</h1>
+            <section class="evolution__entry-system atlas-reveal" aria-labelledby="entry-points-title">
+              <h2 class="evolution__section-title" id="entry-points-title">Three Entry Points</h2>
+              <div class="evolution__entry-grid">
+                <article class="evolution-entry">
+                  <span class="evolution-entry__icon evolution-entry__icon--explore" aria-hidden="true"><span></span></span>
+                  <h3 class="evolution-entry__label">Explore Console</h3>
+                </article>
+                <article class="evolution-entry">
+                  <span class="evolution-entry__icon evolution-entry__icon--studio" aria-hidden="true"><span></span></span>
+                  <h3 class="evolution-entry__label">My Studio</h3>
+                </article>
+                <article class="evolution-entry">
+                  <span class="evolution-entry__icon evolution-entry__icon--workspace" aria-hidden="true"><span></span></span>
+                  <h3 class="evolution-entry__label">Atlas Workspace</h3>
+                </article>
+              </div>
+              <p class="evolution__entry-summary">Together, they create the first operating layer of the system: discovery, contribution and geometric memory extraction.</p>
+            </section>
+            <div class="evolution__path atlas-reveal atlas-reveal--2">
+              <article class="evolution-card atlas-panel">
+                <h2 class="evolution-card__title"><span class="evolution-card__version">V1 —</span> Cultural Geometry Archive</h2>
+                <p class="evolution-card__copy">Selected cultural sources become structured through source cards, geometric line workspaces, metadata and output packages.</p>
+                <p class="evolution-card__copy">V1 begins with the Türkiye UNESCO Cultural Memory Index as a seed dataset, with selected pilot sources processed into high-quality Atlas modules.</p>
+              </article>
+              <article class="evolution-card atlas-panel">
+                <h2 class="evolution-card__title"><span class="evolution-card__version">V2 —</span> Verified Cultural Library</h2>
+                <p class="evolution-card__copy">Atlas expands into a verified cultural library through deeper metadata, expert review, controlled user contribution, advanced pattern logic and stronger city and route memory layers.</p>
+              </article>
+              <article class="evolution-card atlas-panel">
+                <h2 class="evolution-card__title"><span class="evolution-card__version">V3 —</span> Cultural Intelligence Layer</h2>
+                <p class="evolution-card__copy">Atlas evolves into a global Cultural Intelligence Layer capable of reading relationships between forms, motifs, periods, geographies, symbols, routes and civilizations.</p>
+              </article>
+            </div>
+            <div class="commercial atlas-reveal atlas-reveal--3">
+              <h2 class="commercial__label">Commercial Pathway</h2>
+              <p class="commercial__copy">Limited Access · SaaS Workspace Subscription · Professional Subscription · Enterprise Cultural Data Licensing · API Access · Institutional Partnerships</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="chapter-ui" aria-label="Chapter position">
+      <span class="chapter-ui__number" id="chapter-number">I / V</span>
+      <span class="chapter-ui__track" aria-hidden="true"><span class="chapter-ui__progress" id="chapter-progress"></span></span>
+      <nav class="chapter-ui__nav" aria-label="Go to chapter">
+        <button class="chapter-ui__dot is-active" type="button" data-go="0" aria-label="Chapter I" aria-current="true"></button>
+        <button class="chapter-ui__dot" type="button" data-go="1" aria-label="Chapter II"></button>
+        <button class="chapter-ui__dot" type="button" data-go="2" aria-label="Chapter III"></button>
+        <button class="chapter-ui__dot" type="button" data-go="3" aria-label="Chapter IV"></button>
+        <button class="chapter-ui__dot" type="button" data-go="4" aria-label="Chapter V"></button>
+      </nav>
+    </div>
+
+    <footer class="gate__footer" aria-label="Maison statement">
+      <p class="gate__footer-note">Cultural memory becomes structured intelligence.</p>
+      <p class="gate__footer-copy">© 2026 Anadolu Modern®. All rights reserved.</p>
+    </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      /* ================================================================
+         AMO ATLAS x UNESCO â€” FOUNDATION PROTOTYPE
+         PART 1 v3 â€” Cinematic Declaration Foundation
+         Choreographed ARCHITECTURAL ATLAS SYSTEM (deterministic geometry)
+      
+         LAYER MAP
+           CONFIG ......... geometry params + palette + timing handles
+           Geometry ....... deterministic build: axis, rings, spokes,
+                            arches, graticule, anchor NODES, STRANDS, links
+           Timeline ....... 12s scene scaffold + reveal/hold envelopes
+           Atmosphere ..... midnight base + emblem halo            (L1)
+           Atlas .......... architectural geometry + plinth floor  (L2)
+           Strands ........ white tension lines between anchors    (L3)
+           GoldSystem ..... gold links + radiant nodes             (L4)
+           Light .......... title-bed + readability lens + veil    (L5)
+           Type ........... Luxury Gate Reveal + title-card stack  (L6)
+      
+         Reveal terms CLAMP and HOLD (title card stays to the end).
+         Continuous "alive" terms run on raw time (no loop seam).
+         ================================================================ */
+      
+      /* ----------------------------------------------------------------
+         CONFIG â€” primary tuning handles
+         ---------------------------------------------------------------- */
+      const CONFIG = {
+        W:1920, H:1080,
+        duration:12.0,
+      
+        palette:{
+          pearl:[232,238,248], pearlLo:[168,186,214],
+          gold:[232,192,106],  goldHi:[245,219,158]
+        },
+      
+        // emblem (architectural atlas) anchor â€” upper-center; title sits beneath
+        atlas:{
+          cx:960, cy:400,
+          rings:[252,190,128,70],     // concentric orbital memory bands
+          archR:[322, 366],           // nested dome / vault arcs above
+          majorSpokes:8,              // radial spokes (every 45Â°)
+          ticks:48,                   // fine measurement ticks on outer band
+          gratN:3,                    // graticule meridians/parallels per side
+          horizon:706                 // perspective-floor horizon (plinth)
+        },
+      
+        // scene windows (s)
+        scenes:{ ignition:[0,3], convergence:[3,5], declaration:[5,12] },
+      
+        /* text timing (corrected & staged as a cinematic title card)
+           gate 5.0â€“5.6 Â· title 5.6â€“6.4 Â· statement 6.5â€“7.2
+           bottom 7.3â€“8.0 Â· full hold 8.8â€“12 (no fade-out) */
+        text:{
+          gate:[5.0,5.6], title:[5.6,6.4], sweep:[6.0,7.4],
+          statement:[6.5,7.2], bottom:[7.3,8.0]
+        },
+      
+        camera:{ push:0.022 }          // very gentle push-in
+      };
+      
+      /* ---- math utils ---- */
+      const TAU=Math.PI*2;
+      const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+      const lerp=(a,b,t)=>a+(b-a)*t;
+      const smooth=t=>t*t*(3-2*t);
+      const easeIO=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+      const prog=(t,a,b)=>smooth(clamp((t-a)/(b-a),0,1));   // reveal 0..1 (holds at 1)
+      const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      
+      /* ---- canvas ---- */
+      const heroStage=document.getElementById('stage');
+      const cv=document.getElementById('field'), ctx=cv.getContext('2d');
+      cv.width=CONFIG.W; cv.height=CONFIG.H;
+      const A=CONFIG.atlas, CX=A.cx, CY=A.cy;
+      
+      /* ================================================================
+         GEOMETRY â€” deterministic build of the architectural atlas.
+         All anchors are placed on axes / rings / arch intersections.
+         (Preserved from v2 â€” the core system is intentionally unchanged.)
+         ================================================================ */
+      const Geometry = {
+        nodes:[],     // gold anchor nodes (symmetric, meaningful)
+        strands:[],   // white tension lines: {a,b,delay,gold}
+        build(){
+          const R=A.rings, mainR=R[0], r2=R[1];
+          const d=r2/Math.SQRT2;            // diagonal radius on 2nd ring
+          const archTop=A.archR[0];
+      
+          // --- named anchors (symmetric about the vertical axis) ---
+          const N = {
+            center:[CX,CY],
+            top:[CX,CY-mainR], bottom:[CX,CY+mainR],
+            left:[CX-mainR,CY], right:[CX+mainR,CY],
+            dTL:[CX-d,CY-d], dTR:[CX+d,CY-d], dBL:[CX-d,CY+d], dBR:[CX+d,CY+d],
+            springL:[CX-archTop,CY], springR:[CX+archTop,CY],
+            apex:[CX,CY-archTop],
+            flankL:[CX-300,690], flankR:[CX+300,690]   // lower nodes that bridge emblem -> text
+          };
+          this._N=N;
+      
+          // gold NODES (limited, premium, all on geometry)
+          const order=['center','top','right','bottom','left','dTR','dBR','dBL','dTL',
+                       'apex','springL','springR','flankL','flankR'];
+          order.forEach((k,i)=> this.nodes.push({key:k, x:N[k][0], y:N[k][1],
+              ph:i*0.7, delay:(i%7)/7*0.55}));
+      
+          // STRANDS â€” structural tension lines (white). Some flagged gold.
+          const S=(a,b,delay,gold=false)=>this.strands.push({a:N[a],b:N[b],delay,gold});
+          // 8-point star: cardinals <-> neighbouring diagonals (structured web)
+          S('top','dTR',0.00); S('right','dTR',0.05); S('right','dBR',0.10); S('bottom','dBR',0.15);
+          S('bottom','dBL',0.20); S('left','dBL',0.25); S('left','dTL',0.30); S('top','dTL',0.35);
+          // inner rotated square through diagonals (GOLD â€” key intelligence frame)
+          S('dTL','dTR',0.30,true); S('dTR','dBR',0.36,true); S('dBR','dBL',0.42,true); S('dBL','dTL',0.48,true);
+          // center routes to diagonals
+          S('center','dTL',0.10); S('center','dTR',0.10); S('center','dBL',0.14); S('center','dBR',0.14);
+          // vault: top cardinal -> apex (GOLD), springs -> left/right (GOLD)
+          S('top','apex',0.40,true); S('springL','left',0.30,true); S('springR','right',0.30,true);
+          // bridge emblem to text zone
+          S('dBL','flankL',0.50); S('dBR','flankR',0.50);
+          S('bottom','flankL',0.55); S('bottom','flankR',0.55);
+        }
+      };
+      Geometry.build();
+      
+      /* ================================================================
+         TIMELINE â€” scene scaffold + envelopes
+         ================================================================ */
+      const T = {
+        start:performance.now(), t:0, raw:0,
+        ignite:0, conv:0, push:1,
+        update(now){
+          const raw=(now-this.start)/1000;
+          this.raw=raw;
+          const t=Math.min(raw, CONFIG.duration + 6); // settle past 12, then hold
+          this.t=t;
+          this.ignite = prog(t,0.2,2.8);                 // structure awakening
+          this.conv   = prog(t,3.0,5.2);                 // connections + gold activation
+          this.push   = 1 + CONFIG.camera.push*prog(t,0,8);
+        }
+      };
+      
+      /* projection: gentle centred push-in (keeps composition legible) */
+      function P(x,y){ const z=T.push; return [CX+(x-CX)*z, CY+(y-CY)*z]; }
+      
+      /* ================================================================
+         LAYER 1 â€” ATMOSPHERE: midnight base + emblem halo
+         ================================================================ */
+      const Atmosphere={
+        draw(){
+          const g=ctx.createRadialGradient(CX,CY,0, CX,CY,1180);
+          g.addColorStop(0,'#0a1020'); g.addColorStop(0.42,'#070b16');
+          g.addColorStop(1,'#03040a');
+          ctx.fillStyle=g; ctx.fillRect(0,0,CONFIG.W,CONFIG.H);
+      
+          // warm-cool halo that grows as the system activates
+          const hr=520*(0.55+0.45*Math.max(T.ignite,T.conv));
+          const ha=0.05 + 0.07*T.conv;
+          ctx.save(); ctx.globalCompositeOperation='lighter';
+          const h=ctx.createRadialGradient(CX,CY,0,CX,CY,hr);
+          h.addColorStop(0, rgba(CONFIG.palette.gold, ha*0.7));
+          h.addColorStop(0.5, `rgba(40,52,96,${ha})`);
+          h.addColorStop(1,'rgba(0,0,0,0)');
+          ctx.fillStyle=h; ctx.fillRect(0,0,CONFIG.W,CONFIG.H);
+          ctx.restore();
+        }
+      };
+      
+      /* ================================================================
+         LAYER 2 â€” ATLAS GEOMETRY (architectural, reveal-driven)
+         ================================================================ */
+      const Atlas={
+        // draw an arc/ring with a sweep-reveal
+        ring(r, p, alpha, w){
+          if(p<=0) return;
+          ctx.strokeStyle=rgba(CONFIG.palette.pearlLo, alpha);
+          ctx.lineWidth=w;
+          const [sx,sy]=P(CX,CY); const rr=r*T.push;
+          ctx.beginPath();
+          ctx.arc(sx,sy,rr, -Math.PI/2, -Math.PI/2 + TAU*p);
+          ctx.stroke();
+        },
+      
+        // architectural atlas PLINTH / perspective floor (grounding structure)
+        floor(t){
+          const pal=CONFIG.palette;
+          const flP=prog(t,2.0,3.4);
+          if(flP<=0) return;
+          const horizon=A.horizon, vx=CX;
+          ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='butt';
+      
+          // gold horizon accent â€” the plinth's leading edge
+          ctx.strokeStyle=rgba(pal.gold,0.12*flP); ctx.lineWidth=1.5;
+          ctx.beginPath(); ctx.moveTo(CX-600,horizon); ctx.lineTo(CX+600,horizon); ctx.stroke();
+      
+          // secondary converging lines (softer, denser) â€” drawn first (behind)
+          for(let i=-8;i<=8;i++){
+            if(i===0 || i%2===0) continue;
+            const bx=CX+i*120;
+            ctx.strokeStyle=rgba(pal.pearlLo,0.06*flP); ctx.lineWidth=1.0;
+            ctx.beginPath(); ctx.moveTo(bx,CONFIG.H+10); ctx.lineTo(vx,horizon); ctx.stroke();
+          }
+          // primary converging lines (fewer, stronger)
+          for(let i=-3;i<=3;i++){
+            if(i===0) continue;                 // centre reserved for the gold axis
+            const bx=CX+i*240;
+            ctx.strokeStyle=rgba(pal.pearlLo,0.16*flP); ctx.lineWidth=1.7;
+            ctx.beginPath(); ctx.moveTo(bx,CONFIG.H+10); ctx.lineTo(vx,horizon); ctx.stroke();
+          }
+          // central gold axis on the floor
+          ctx.strokeStyle=rgba(pal.gold,0.14*flP); ctx.lineWidth=1.7;
+          ctx.beginPath(); ctx.moveTo(CX,CONFIG.H+10); ctx.lineTo(vx,horizon); ctx.stroke();
+      
+          // receding parallels (depth lines) â€” brighter & wider toward the front
+          for(let r=1;r<=5;r++){
+            const f=r/5;
+            const yy=horizon + Math.pow(f,1.7)*(CONFIG.H-horizon);
+            const halfW=lerp(70,1000,f);
+            ctx.strokeStyle=rgba(pal.pearlLo, lerp(0.05,0.14,f)*flP);
+            ctx.lineWidth=lerp(0.9,1.6,f);
+            ctx.beginPath(); ctx.moveTo(CX-halfW,yy); ctx.lineTo(CX+halfW,yy); ctx.stroke();
+          }
+          ctx.restore();
+        },
+      
+        draw(t){
+          const pal=CONFIG.palette;
+          const rot=T.raw*0.03;                  // slow alive rotation for tick band
+          ctx.save();
+          ctx.globalCompositeOperation='lighter';
+          ctx.lineCap='round';
+      
+          // central axes (requirement #1) â€” faint, full reach
+          const axP=prog(t,0.1,1.0);
+          if(axP>0){
+            ctx.strokeStyle=rgba(pal.pearlLo,0.10*axP); ctx.lineWidth=1;
+            const [vx]=P(CX,0);
+            ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, CONFIG.H*axP*0.9+40); ctx.stroke();
+            const [,hy]=P(CX,CY);
+            const hx0=P(CX-380,CY)[0], hx1=P(CX+380,CY)[0];
+            ctx.beginPath();
+            ctx.moveTo(lerp(CX,hx0,axP),hy); ctx.lineTo(lerp(CX,hx1,axP),hy); ctx.stroke();
+          }
+      
+          // nested dome / vault arches above (architectural framing)
+          A.archR.forEach((ar,i)=>{
+            const p=prog(t,1.4+i*0.2, 2.6+i*0.2);
+            if(p<=0) return;
+            const [sx,sy]=P(CX,CY); const rr=ar*T.push;
+            ctx.strokeStyle=rgba(pal.pearlLo, 0.16*p*(1-i*0.25));
+            ctx.lineWidth=1.4;
+            ctx.beginPath();
+            ctx.arc(sx,sy,rr, Math.PI, Math.PI + Math.PI*p);   // upper semicircle reveal
+            ctx.stroke();
+          });
+          // arch jambs (portal sides) dropping from spring points
+          const jp=prog(t,2.0,3.0);
+          if(jp>0){
+            ctx.strokeStyle=rgba(pal.pearlLo,0.08*jp); ctx.lineWidth=1;
+            [-1,1].forEach(s=>{
+              const [x0,y0]=P(CX+s*A.archR[0],CY);
+              const [x1,y1]=P(CX+s*A.archR[0],CY+300);
+              ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0, lerp(y0,y1,jp)); ctx.stroke();
+            });
+          }
+      
+          // concentric rings (orbital memory bands)
+          this.ring(A.rings[0], prog(t,0.3,1.4), 0.30, 2.0);    // main ring
+          this.ring(A.rings[1], prog(t,0.9,1.9), 0.16, 1.2);
+          this.ring(A.rings[2], prog(t,1.2,2.2), 0.13, 1.0);
+          this.ring(A.rings[3], prog(t,1.5,2.4), 0.11, 1.0);
+      
+          // major radial spokes (grow from centre)
+          const spP=prog(t,1.0,2.2);
+          if(spP>0){
+            ctx.strokeStyle=rgba(pal.pearlLo,0.12*spP); ctx.lineWidth=1;
+            for(let i=0;i<A.majorSpokes;i++){
+              const ang=-Math.PI/2 + i*TAU/A.majorSpokes;
+              const [x0,y0]=P(CX,CY);
+              const ex=CX+Math.cos(ang)*A.rings[0], ey=CY+Math.sin(ang)*A.rings[0];
+              const [x1,y1]=P(ex,ey);
+              ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(lerp(x0,x1,spP), lerp(y0,y1,spP)); ctx.stroke();
+            }
+          }
+      
+          // fine measurement ticks on the outer band (slow alive rotation)
+          const tkP=prog(t,1.6,2.6);
+          if(tkP>0){
+            ctx.strokeStyle=rgba(pal.pearlLo,0.10*tkP);
+            const [sx,sy]=P(CX,CY); const r=A.rings[0]*T.push;
+            for(let i=0;i<A.ticks;i++){
+              const ang=i*TAU/A.ticks + rot;
+              const long=(i%4===0);
+              const r0=r-(long?16:8), r1=r;
+              ctx.beginPath();
+              ctx.moveTo(sx+Math.cos(ang)*r0, sy+Math.sin(ang)*r0);
+              ctx.lineTo(sx+Math.cos(ang)*r1, sy+Math.sin(ang)*r1);
+              ctx.lineWidth=long?1.3:0.7; ctx.stroke();
+            }
+          }
+      
+          // cartographic graticule (latitude/longitude) inside the 2nd ring
+          const grP=prog(t,1.8,3.0);
+          if(grP>0){
+            const [sx,sy]=P(CX,CY); const r=A.rings[1]*T.push;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(sx,sy,r,0,TAU); ctx.clip();
+            ctx.strokeStyle=rgba(pal.pearlLo,0.11*grP); ctx.lineWidth=0.8;
+            for(let k=1;k<=A.gratN;k++){               // meridians (vertical ellipses)
+              const rx=r*k/(A.gratN+1);
+              ctx.beginPath(); ctx.ellipse(sx,sy,rx,r,0,0,TAU); ctx.stroke();
+            }
+            for(let k=1;k<=A.gratN;k++){               // parallels (horizontal ellipses)
+              const ry=r*k/(A.gratN+1);
+              ctx.beginPath(); ctx.ellipse(sx,sy,r,ry,0,0,TAU); ctx.stroke();
+            }
+            // equator + prime meridian emphasis
+            ctx.strokeStyle=rgba(pal.pearlLo,0.16*grP);
+            ctx.beginPath(); ctx.moveTo(sx-r,sy); ctx.lineTo(sx+r,sy); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(sx,sy-r); ctx.lineTo(sx,sy+r); ctx.stroke();
+            ctx.restore();
+          }
+      
+          ctx.restore();
+      
+          // architectural plinth / perspective floor (own composite scope)
+          this.floor(t);
+        }
+      };
+      
+      /* ================================================================
+         LAYER 3 â€” STRANDS: white structural tension lines (draw-on)
+         ================================================================ */
+      const Strands={
+        draw(t){
+          const pal=CONFIG.palette;
+          ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
+          for(const s of Geometry.strands){
+            if(s.gold) continue;                          // gold ones drawn by GoldSystem
+            const local=clamp((T.conv - s.delay)/(0.45), 0, 1);  // staggered draw-on
+            if(local<=0) continue;
+            const [ax,ay]=P(s.a[0],s.a[1]); const [bx,by]=P(s.b[0],s.b[1]);
+            const ex=lerp(ax,bx,local), ey=lerp(ay,by,local);
+            const shimmer=0.8+0.2*Math.sin(T.raw*1.1 + (s.delay*10));
+            // glow + core
+            ctx.strokeStyle=rgba(pal.pearl, 0.06*shimmer);
+            ctx.lineWidth=5.0; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
+            ctx.strokeStyle=rgba(pal.pearl, 0.55*shimmer);
+            ctx.lineWidth=1.1; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
+          }
+          ctx.restore();
+        }
+      };
+      
+      /* ================================================================
+         LAYER 4 â€” GOLD SYSTEM: links (selected intersections) + nodes
+         ================================================================ */
+      const GoldSystem={
+        drawLinks(t){
+          const pal=CONFIG.palette;
+          ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
+          for(const s of Geometry.strands){
+            if(!s.gold) continue;
+            const local=clamp((T.conv - s.delay)/0.45,0,1);
+            if(local<=0) continue;
+            const [ax,ay]=P(s.a[0],s.a[1]); const [bx,by]=P(s.b[0],s.b[1]);
+            const ex=lerp(ax,bx,local), ey=lerp(ay,by,local);
+            ctx.strokeStyle=rgba(pal.gold,0.16*local); ctx.lineWidth=3.0;
+            ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
+            ctx.strokeStyle=rgba(pal.goldHi,0.6*local); ctx.lineWidth=1.0;
+            ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
+            // travelling pulse
+            const tp=Math.sin(T.raw*1.1 + s.delay*9)*0.5+0.5;
+            const lx=lerp(ax,ex,tp), ly=lerp(ay,ey,tp);
+            const pg=ctx.createRadialGradient(lx,ly,0,lx,ly,20);
+            pg.addColorStop(0,rgba(pal.goldHi,0.55*local)); pg.addColorStop(1,rgba(pal.gold,0));
+            ctx.fillStyle=pg; ctx.fillRect(lx-20,ly-20,40,40);
+          }
+          ctx.restore();
+        },
+        drawNodes(t){
+          const pal=CONFIG.palette;
+          ctx.save(); ctx.globalCompositeOperation='lighter';
+          for(const n of Geometry.nodes){
+            const act=clamp((T.conv - n.delay)/(1-n.delay+0.001),0,1);
+            if(act<=0) continue;
+            const [x,y]=P(n.x,n.y);
+            const pulse=0.8+0.2*Math.sin(T.raw*1.5 + n.ph);
+            const big=(n.key==='center'||n.key==='apex');
+            const R=(big?130:92)*pulse*act;
+            // controlled gold bloom
+            const bg=ctx.createRadialGradient(x,y,0,x,y,R);
+            bg.addColorStop(0,rgba(pal.goldHi,0.40*act));
+            bg.addColorStop(0.28,rgba(pal.gold,0.20*act));
+            bg.addColorStop(1,rgba(pal.gold,0));
+            ctx.fillStyle=bg; ctx.fillRect(x-R,y-R,2*R,2*R);
+            // radiant core
+            const cr=(big?4.2:3.0)*act;
+            const cg=ctx.createRadialGradient(x,y,0,x,y,cr*2.2);
+            cg.addColorStop(0,rgba([255,251,238],0.95*act));
+            cg.addColorStop(0.5,rgba(pal.goldHi,0.85*act));
+            cg.addColorStop(1,rgba(pal.gold,0));
+            ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(x,y,cr*2.2,0,TAU); ctx.fill();
+          }
+          ctx.restore();
+        }
+      };
+      
+      /* ================================================================
+         LAYER 5 â€” LIGHT: title-bed + readability lens + volumetric veil
+         ================================================================ */
+      const Light={
+        draw(t){
+          const pal=CONFIG.palette;
+      
+          // --- additive light (veil + title-bed illumination) ---
+          ctx.save(); ctx.globalCompositeOperation='lighter';
+      
+          // gentle volumetric pearl veil
+          const a=0.03+0.03*T.conv;
+          const g=ctx.createRadialGradient(CX,CY,0,CX,CY,CONFIG.W*0.6);
+          g.addColorStop(0,rgba(pal.pearl,a)); g.addColorStop(1,'rgba(0,0,0,0)');
+          ctx.fillStyle=g; ctx.fillRect(0,0,CONFIG.W,CONFIG.H);
+      
+          // title-bed: soft warm illumination behind the title (lit-from-behind)
+          const tb=prog(t,5.3,6.6);
+          if(tb>0){
+            const bx=960, by=652, rx=560, ry=150;
+            const bg=ctx.createRadialGradient(bx,by,0,bx,by,rx);
+            bg.addColorStop(0, rgba(pal.goldHi,0.075*tb));
+            bg.addColorStop(0.5, rgba(pal.pearl,0.05*tb));
+            bg.addColorStop(1,'rgba(0,0,0,0)');
+            ctx.save(); ctx.translate(bx,by); ctx.scale(1,ry/rx); ctx.translate(-bx,-by);
+            ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(bx,by,rx,0,TAU); ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+      
+          // --- subtractive readability lens (calm geometry behind the stack) ---
+          const lp=prog(t,5.0,6.6);
+          if(lp>0){
+            const lx=960, ly=815, rx=690, ry=300;
+            const lg=ctx.createRadialGradient(lx,ly,0,lx,ly,rx);
+            lg.addColorStop(0,`rgba(3,4,10,${0.66*lp})`);
+            lg.addColorStop(0.55,`rgba(3,4,10,${0.42*lp})`);
+            lg.addColorStop(1,'rgba(3,4,10,0)');
+            ctx.save(); ctx.translate(lx,ly); ctx.scale(1,ry/rx); ctx.translate(-lx,-ly);
+            ctx.fillStyle=lg; ctx.beginPath(); ctx.arc(lx,ly,rx,0,TAU); ctx.fill();
+            ctx.restore();
+          }
+        }
+      };
+      
+      /* ================================================================
+         LAYER 6 â€” TYPOGRAPHY: Luxury Gate Reveal + cinematic title stack
+         ================================================================ */
+      const Type={
+        inner:document.querySelector('#title .title-inner'),
+        gate:document.querySelector('#title .gate'),
+        aura:document.querySelector('#title .divider-aura'),
+        axis:document.querySelector('#title .axis-light'),
+        statement:document.getElementById('statement'),
+        bottom:document.getElementById('bottomline'),
+        update(t){
+          const C=CONFIG.text;
+      
+          /* ---- ATLAS | UNESCO â€” Luxury Gate Reveal ----
+             1) pre-light gate grows from centre
+             2) title reveals centre-out (clip-path) with focus settle (blur+spacing)
+             3) Axis Ignition: warm gold gathers on the separator, then a horizontal
+                pearl/gold light releases across the title and settles
+             4) holds crisp to the end */
+          const gateP   = prog(t,C.gate[0],C.gate[1]);            // gate opens
+          const gateFade= prog(t,C.gate[1],C.title[1]+0.2);       // fades as title resolves
+          this.gate.style.transform = `translate(-50%,-50%) scaleX(${gateP.toFixed(3)})`;
+          this.gate.style.opacity   = (gateP*(1-gateFade)).toFixed(3);
+      
+          const rev = prog(t,C.title[0],C.title[1]);              // centre-out + focus settle
+          const clip=(50*(1-rev)).toFixed(2);
+          const heroScale=Math.min(heroStage.clientWidth/CONFIG.W,heroStage.clientHeight/CONFIG.H);
+          this.inner.style.clipPath     = `inset(0 ${clip}% 0 ${clip}%)`;
+          this.inner.style.opacity      = prog(t,C.title[0]-0.05,C.title[0]+0.25).toFixed(3);
+          this.inner.style.filter       = `blur(${((1-rev)*10.56*heroScale).toFixed(3)}px)`;
+          this.inner.style.letterSpacing= `${(lerp(11.904,5.76,rev)*heroScale).toFixed(3)}px`;
+      
+          /* Axis Ignition â€” gold gathers on the separator (the title's axis),
+             then a horizontal pearl/gold light releases across the title and settles.
+             Gold behaves only as light; it never recolors the title or the divider. */
+          const gather=prog(t,5.6,6.1), settle=prog(t,6.3,6.9);
+          this.aura.style.opacity   = clamp(gather-0.65*settle,0,1).toFixed(3);
+          this.aura.style.transform = `translate(-50%,-50%) scale(${(0.6+0.55*gather).toFixed(3)})`;
+          const axisP=prog(t,6.0,6.6), axisFade=prog(t,6.5,7.2);
+          this.axis.style.transform = `translateY(-50%) scaleX(${axisP.toFixed(3)})`;
+          this.axis.style.opacity   = (axisP*(1-axisFade)).toFixed(3);
+      
+          /* ---- supporting stack: fade in late, hold to the end ---- */
+          this.statement.style.opacity = prog(t,C.statement[0],C.statement[1]).toFixed(3);
+          this.bottom.style.opacity    = prog(t,C.bottom[0],C.bottom[1]).toFixed(3);
+        }
+      };
+      
+      /* ================================================================
+         MASTER LOOP
+         ================================================================ */
+      function frame(now){
+        T.update(now);
+        const t=T.t;
+        Atmosphere.draw();
+        Atlas.draw(t);
+        Strands.draw(t);
+        GoldSystem.drawLinks(t);
+        GoldSystem.drawNodes(t);
+        Light.draw(t);
+        Type.update(t);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      
+      // click to replay from the top (handy for screen recording)
+      document.getElementById('stage').addEventListener('click',()=>{ T.start=performance.now(); });
+      Atmosphere.draw = function () { ctx.clearRect(0, 0, CONFIG.W, CONFIG.H); };
+    })();
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const deck = document.getElementById('chapter-deck');
+      const chapters = [...document.querySelectorAll('.chapter')];
+      const dots = [...document.querySelectorAll('.chapter-ui__dot')];
+      const number = document.getElementById('chapter-number');
+      const progress = document.getElementById('chapter-progress');
+      const roman = ['I', 'II', 'III', 'IV', 'V'];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let active = 0;
+      let wheelLock = false;
+      let dragging = false;
+      let pointerStart = 0;
+      let scrollStart = 0;
+
+      const goTo = (index, behavior = reducedMotion ? 'auto' : 'smooth') => {
+        const target = Math.max(0, Math.min(chapters.length - 1, index));
+        deck.scrollTo({ left: target * deck.clientWidth, behavior });
+      };
+
+      const updateUI = () => {
+        const target = Math.max(0, Math.min(chapters.length - 1, Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth))));
+        chapters.forEach((chapter, index) => {
+          chapter.classList.toggle('is-active', index === target);
+        });
+        if (target === active && number.textContent) return;
+        active = target;
+        number.textContent = `${roman[active]} / V`;
+        progress.style.width = `${((active + 1) / chapters.length) * 100}%`;
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('is-active', index === active);
+          if (index === active) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+
+      const handleWheel = (event) => {
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        const activeChapter = chapters[active];
+        if (window.innerWidth <= 720 && activeChapter && activeChapter.scrollHeight > activeChapter.clientHeight + 2) {
+          const atTop = activeChapter.scrollTop <= 1;
+          const atBottom = activeChapter.scrollTop + activeChapter.clientHeight >= activeChapter.scrollHeight - 1;
+          if ((event.deltaY > 0 && !atBottom) || (event.deltaY < 0 && !atTop)) return;
+        }
+        event.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        goTo(active + (event.deltaY > 0 ? 1 : -1));
+        window.setTimeout(() => { wheelLock = false; }, reducedMotion ? 120 : 720);
+      };
+
+      const handleKey = (event) => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goTo(active + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); goTo(active - 1); }
+        if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+        if (event.key === 'End') { event.preventDefault(); goTo(chapters.length - 1); }
+      };
+
+      dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.go))));
+      deck.addEventListener('scroll', updateUI, { passive: true });
+      let revealSettleTimer = 0;
+      const queueChapterReveal = () => {
+        chapters.slice(1).forEach((chapter) => chapter.classList.remove('is-reveal-ready'));
+        window.clearTimeout(revealSettleTimer);
+        revealSettleTimer = window.setTimeout(() => {
+          const chapter = chapters[active];
+          if (chapter && active > 0) chapter.classList.add('is-reveal-ready');
+        }, reducedMotion ? 0 : 90);
+      };
+      deck.addEventListener('scroll', queueChapterReveal, { passive: true });
+      deck.addEventListener('wheel', handleWheel, { passive: false });
+      deck.addEventListener('keydown', handleKey);
+      window.addEventListener('resize', () => goTo(active, 'auto'));
+
+      deck.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') return;
+        dragging = true;
+        pointerStart = event.clientX;
+        scrollStart = deck.scrollLeft;
+        deck.classList.add('is-dragging');
+        deck.setPointerCapture(event.pointerId);
+      });
+      deck.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        deck.scrollLeft = scrollStart - (event.clientX - pointerStart);
+      });
+      const endDrag = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        deck.classList.remove('is-dragging');
+        if (deck.hasPointerCapture(event.pointerId)) deck.releasePointerCapture(event.pointerId);
+        goTo(Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth)));
+      };
+      deck.addEventListener('pointerup', endDrag);
+      deck.addEventListener('pointercancel', endDrag);
+
+      const heroBackgroundCanvas = document.getElementById('atlas-hero-bg-canvas');
+      const heroBackgroundContext = heroBackgroundCanvas.getContext('2d');
+      const heroBackground = { width: 0, height: 0, dpr: 1 };
+      const heroBackgroundStart = performance.now();
+
+      const resizeHeroBackground = () => {
+        const rect = heroBackgroundCanvas.getBoundingClientRect();
+        heroBackground.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroBackground.width = rect.width;
+        heroBackground.height = rect.height;
+        heroBackgroundCanvas.width = Math.round(rect.width * heroBackground.dpr);
+        heroBackgroundCanvas.height = Math.round(rect.height * heroBackground.dpr);
+        heroBackgroundContext.setTransform(heroBackground.dpr, 0, 0, heroBackground.dpr, 0, 0);
+      };
+
+      const drawHeroBackground = (time) => {
+        const width = heroBackground.width;
+        const height = heroBackground.height;
+        if (!width || !height) return;
+        const designWidth = 1920;
+        const designHeight = 1080;
+        const centerX = 960;
+        const centerY = 400;
+        const smooth = (value) => value * value * (3 - 2 * value);
+        const progress = (value, start, end) => smooth(Math.max(0, Math.min(1, (value - start) / (end - start))));
+        const timeline = Math.min((time - heroBackgroundStart) / 1000, 18);
+        const ignition = progress(timeline, 0.2, 2.8);
+        const convergence = progress(timeline, 3, 5.2);
+        const coverScale = Math.max(width / designWidth, height / designHeight);
+        const coverOffsetX = (width - designWidth * coverScale) * 0.5;
+        const coverOffsetY = (height - designHeight * coverScale) * 0.5;
+
+        heroBackgroundContext.clearRect(0, 0, width, height);
+        heroBackgroundContext.save();
+        heroBackgroundContext.setTransform(
+          heroBackground.dpr * coverScale, 0,
+          0, heroBackground.dpr * coverScale,
+          heroBackground.dpr * coverOffsetX,
+          heroBackground.dpr * coverOffsetY
+        );
+        const base = heroBackgroundContext.createRadialGradient(centerX, centerY, 0, centerX, centerY, 1180);
+        base.addColorStop(0, '#0a1020');
+        base.addColorStop(0.42, '#070b16');
+        base.addColorStop(1, '#03040a');
+        heroBackgroundContext.fillStyle = base;
+        heroBackgroundContext.fillRect(0, 0, designWidth, designHeight);
+
+        const haloRadius = 520 * (0.55 + 0.45 * Math.max(ignition, convergence));
+        const haloAlpha = 0.05 + 0.07 * convergence;
+        heroBackgroundContext.globalCompositeOperation = 'lighter';
+        const halo = heroBackgroundContext.createRadialGradient(centerX, centerY, 0, centerX, centerY, haloRadius);
+        halo.addColorStop(0, `rgba(232,192,106,${haloAlpha * 0.7})`);
+        halo.addColorStop(0.5, `rgba(40,52,96,${haloAlpha})`);
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        heroBackgroundContext.fillStyle = halo;
+        heroBackgroundContext.fillRect(0, 0, designWidth, designHeight);
+        heroBackgroundContext.restore();
+      };
+
+      const canvasScenes = [];
+      document.querySelectorAll('.atlas-bg-canvas').forEach((canvas) => {
+        const ctx = canvas.getContext('2d');
+        const chapterId = canvas.closest('.chapter')?.id;
+        const scene = { canvas, ctx, chapterId, width: 0, height: 0, dpr: 1 };
+        canvasScenes.push(scene);
+      });
+
+      const resizeCanvas = (scene) => {
+        const rect = scene.canvas.getBoundingClientRect();
+        scene.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        scene.width = rect.width;
+        scene.height = rect.height;
+        scene.canvas.width = Math.round(rect.width * scene.dpr);
+        scene.canvas.height = Math.round(rect.height * scene.dpr);
+        scene.ctx.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
+      };
+
+      const atlasBackgroundProfiles = Object.freeze({
+        'chapter-2': Object.freeze({ glowX: 0.29, glowY: 0.46, accentX: 0.61, accentY: 0.23, grid: 64 }),
+        'chapter-4': Object.freeze({ glowX: 0.66, glowY: 0.68, accentX: 0.82, accentY: 0.36, grid: 58 }),
+        'chapter-5': Object.freeze({ glowX: 0.76, glowY: 0.47, accentX: 0.54, accentY: 0.76, grid: 70 })
+      });
+
+      const drawAtlasNode = (ctx, x, y, strength = 1) => {
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, 15 * strength);
+        halo.addColorStop(0, `rgba(245,219,158,${0.34 * strength})`);
+        halo.addColorStop(0.2, `rgba(232,192,106,${0.12 * strength})`);
+        halo.addColorStop(1, 'rgba(232,192,106,0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(x - 16 * strength, y - 16 * strength, 32 * strength, 32 * strength);
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(1, 1.55 * strength), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245,219,158,${0.68 * strength})`;
+        ctx.fill();
+      };
+
+      const drawAtlasAtmosphere = (scene, profile, time) => {
+        const { ctx, width: w, height: h } = scene;
+        const base = ctx.createLinearGradient(0, 0, w, h);
+        base.addColorStop(0, '#02070c');
+        base.addColorStop(0.46, '#061824');
+        base.addColorStop(1, '#02080d');
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, w, h);
+
+        const slowPulse = reducedMotion ? 0.92 : 0.88 + Math.sin(time * 0.00028) * 0.06;
+        const glowX = w * profile.glowX;
+        const glowY = h * profile.glowY;
+        const glowR = Math.max(w, h) * 0.58;
+        const coolGlow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowR);
+        coolGlow.addColorStop(0, `rgba(14,58,78,${0.42 * slowPulse})`);
+        coolGlow.addColorStop(0.33, `rgba(7,37,54,${0.31 * slowPulse})`);
+        coolGlow.addColorStop(0.72, 'rgba(3,18,28,0.11)');
+        coolGlow.addColorStop(1, 'rgba(2,8,13,0)');
+        ctx.fillStyle = coolGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        const accentX = w * profile.accentX;
+        const accentY = h * profile.accentY;
+        const accent = ctx.createRadialGradient(accentX, accentY, 0, accentX, accentY, Math.min(w, h) * 0.35);
+        accent.addColorStop(0, `rgba(232,192,106,${0.065 * slowPulse})`);
+        accent.addColorStop(0.36, 'rgba(114,139,153,0.036)');
+        accent.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, 0, w, h);
+      };
+
+      const drawAtlasGrid = (scene, profile, time) => {
+        const { ctx, width: w, height: h } = scene;
+        const spacing = profile.grid;
+        const drift = reducedMotion ? 0 : Math.sin(time * 0.00012) * 2;
+        ctx.save();
+        ctx.translate(drift, -drift * 0.5);
+        ctx.lineWidth = 0.65;
+        for (let x = -spacing; x <= w + spacing; x += spacing) {
+          const major = Math.round(x / spacing) % 4 === 0;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.strokeStyle = major ? 'rgba(184,205,218,0.055)' : 'rgba(184,205,218,0.026)';
+          ctx.stroke();
+        }
+        for (let y = -spacing; y <= h + spacing; y += spacing) {
+          const major = Math.round(y / spacing) % 4 === 0;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.strokeStyle = major ? 'rgba(184,205,218,0.05)' : 'rgba(184,205,218,0.024)';
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      const drawDefinitionField = (scene, time) => {
+        const { ctx, width: w, height: h } = scene;
+        const cx = w * 0.29;
+        const cy = h * 0.48;
+        const unit = Math.min(w, h);
+        const breath = reducedMotion ? 1 : 1 + Math.sin(time * 0.00022) * 0.008;
+        ctx.save();
+        ctx.lineWidth = 0.75;
+        for (let i = 1; i <= 7; i += 1) {
+          const radius = unit * (0.075 + i * 0.063) * breath;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, -Math.PI * 0.92, Math.PI * 0.92);
+          ctx.strokeStyle = i === 4 ? 'rgba(232,192,106,0.12)' : `rgba(210,225,235,${0.028 + i * 0.006})`;
+          ctx.stroke();
+        }
+        for (let i = 0; i < 12; i += 1) {
+          const angle = i * Math.PI / 6;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * unit * 0.055, cy + Math.sin(angle) * unit * 0.055);
+          ctx.lineTo(cx + Math.cos(angle) * unit * 0.54, cy + Math.sin(angle) * unit * 0.54);
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(232,192,106,0.075)' : 'rgba(184,205,218,0.036)';
+          ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(232,238,248,0.09)';
+        ctx.setLineDash([2, 8]);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.07, cy);
+        ctx.lineTo(w * 0.9, cy);
+        ctx.moveTo(cx, h * 0.09);
+        ctx.lineTo(cx, h * 0.91);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (let tick = -6; tick <= 6; tick += 1) {
+          const x = cx + tick * unit * 0.055;
+          ctx.beginPath();
+          ctx.moveTo(x, cy - (tick % 3 === 0 ? 7 : 4));
+          ctx.lineTo(x, cy + (tick % 3 === 0 ? 7 : 4));
+          ctx.strokeStyle = 'rgba(232,238,248,0.11)';
+          ctx.stroke();
+        }
+        ctx.restore();
+        drawAtlasNode(ctx, cx, cy, 0.9);
+        drawAtlasNode(ctx, cx + unit * 0.315, cy, 0.58);
+        drawAtlasNode(ctx, cx, cy - unit * 0.252, 0.5);
+        [
+          [-0.245, 0, 0.48],
+          [0.19, -0.19, 0.54],
+          [-0.18, 0.21, 0.44],
+          [0.11, 0.31, 0.52],
+          [0.42, -0.12, 0.46]
+        ].forEach(([offsetX, offsetY, strength]) => {
+          drawAtlasNode(ctx, cx + unit * offsetX, cy + unit * offsetY, strength);
+        });
+      };
+
+      const drawProcessField = (scene, time) => {
+        const { ctx, width: w, height: h } = scene;
+        const points = [
+          [w * 0.1, h * 0.88],
+          [w * 0.31, h * 0.82],
+          [w * 0.52, h * 0.86],
+          [w * 0.72, h * 0.78],
+          [w * 0.91, h * 0.83]
+        ];
+        ctx.save();
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(196,215,226,0.09)';
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        ctx.bezierCurveTo(w * 0.19, h * 0.84, w * 0.22, h * 0.8, points[1][0], points[1][1]);
+        ctx.bezierCurveTo(w * 0.4, h * 0.83, w * 0.43, h * 0.88, points[2][0], points[2][1]);
+        ctx.bezierCurveTo(w * 0.62, h * 0.84, w * 0.65, h * 0.8, points[3][0], points[3][1]);
+        ctx.bezierCurveTo(w * 0.8, h * 0.79, w * 0.84, h * 0.82, points[4][0], points[4][1]);
+        ctx.stroke();
+
+        const trace = reducedMotion ? 0 : (time * 0.018) % 120;
+        ctx.setLineDash([18, 102]);
+        ctx.lineDashOffset = -trace;
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = 'rgba(232,192,106,0.18)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        points.forEach(([x, y], index) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x, index % 2 === 0 ? h * 0.16 : h * 0.86);
+          ctx.strokeStyle = 'rgba(184,205,218,0.04)';
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, 12 + index * 3, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(184,205,218,0.055)';
+          ctx.stroke();
+          drawAtlasNode(ctx, x, y, index === 3 ? 0.72 : 0.48);
+        });
+
+        ctx.strokeStyle = 'rgba(232,238,248,0.055)';
+        for (let i = 0; i < 5; i += 1) {
+          const y = h * (0.2 + i * 0.14);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.58, y);
+          ctx.lineTo(w * (0.91 - i * 0.025), y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      const drawEvolutionField = (scene, time) => {
+        const { ctx, width: w, height: h } = scene;
+        const cx = w * 0.77;
+        const cy = h * 0.48;
+        const unit = Math.min(w, h);
+        const drift = reducedMotion ? 0 : Math.sin(time * 0.00016) * 0.012;
+        ctx.save();
+        ctx.lineWidth = 0.75;
+        for (let i = 1; i <= 8; i += 1) {
+          const radius = unit * (0.065 + i * 0.064);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, radius * (1.1 + drift), radius * 0.72, -0.16, -Math.PI * 0.82, Math.PI * 0.86);
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(232,192,106,0.09)' : `rgba(199,218,229,${0.025 + i * 0.005})`;
+          ctx.stroke();
+        }
+        for (let i = -4; i <= 4; i += 1) {
+          const endX = cx + i * unit * 0.16;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(endX, h * 1.04);
+          ctx.strokeStyle = i === 0 ? 'rgba(232,192,106,0.085)' : 'rgba(184,205,218,0.033)';
+          ctx.stroke();
+        }
+        const axisX = w * 0.59;
+        ctx.setLineDash([3, 10]);
+        ctx.beginPath();
+        ctx.moveTo(axisX, h * 0.08);
+        ctx.lineTo(axisX, h * 0.92);
+        ctx.strokeStyle = 'rgba(232,238,248,0.085)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+        [0.24, 0.49, 0.74].forEach((position, index) => {
+          const y = h * position;
+          ctx.beginPath();
+          ctx.moveTo(axisX - 13, y);
+          ctx.lineTo(axisX + w * (0.11 + index * 0.035), y);
+          ctx.strokeStyle = index === 2 ? 'rgba(232,192,106,0.11)' : 'rgba(199,218,229,0.07)';
+          ctx.stroke();
+          drawAtlasNode(ctx, axisX, y, 0.5 + index * 0.1);
+        });
+        ctx.restore();
+        drawAtlasNode(ctx, cx, cy, 0.76);
+        [
+          [0.68, 0.2, 0.44],
+          [0.79, 0.27, 0.56],
+          [0.89, 0.36, 0.43],
+          [0.69, 0.62, 0.52],
+          [0.81, 0.7, 0.58],
+          [0.91, 0.59, 0.46]
+        ].forEach(([x, y, strength]) => {
+          drawAtlasNode(ctx, w * x, h * y, strength);
+        });
+      };
+
+      const drawAtlasField = (scene, time) => {
+        const { ctx, width: w, height: h, chapterId } = scene;
+        if (!w || !h) return;
+        ctx.clearRect(0, 0, w, h);
+        const profile = atlasBackgroundProfiles[chapterId];
+        if (!profile) return;
+        drawAtlasAtmosphere(scene, profile, time);
+        drawAtlasGrid(scene, profile, time);
+        if (chapterId === 'chapter-2') drawDefinitionField(scene, time);
+        if (chapterId === 'chapter-4') drawProcessField(scene, time);
+        if (chapterId === 'chapter-5') drawEvolutionField(scene, time);
+
+        const vignette = ctx.createRadialGradient(w * 0.52, h * 0.48, Math.min(w, h) * 0.18, w * 0.52, h * 0.48, Math.max(w, h) * 0.72);
+        vignette.addColorStop(0, 'rgba(2,8,13,0)');
+        vignette.addColorStop(0.7, 'rgba(2,8,13,0.05)');
+        vignette.addColorStop(1, 'rgba(1,5,8,0.38)');
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, w, h);
+      };
+
+      const resizeScenes = () => {
+        resizeHeroBackground();
+        canvasScenes.forEach(resizeCanvas);
+      };
+      let lastCanvasFrame = 0;
+      const animateScenes = (time) => {
+        if (time - lastCanvasFrame > 32) {
+          drawHeroBackground(time);
+          canvasScenes.forEach((scene) => drawAtlasField(scene, time));
+          lastCanvasFrame = time;
+        }
+        requestAnimationFrame(animateScenes);
+      };
+      window.addEventListener('resize', resizeScenes);
+      resizeScenes();
+      requestAnimationFrame(animateScenes);
+      updateUI();
+    })();
+  </script>
+  <script>
+    (() => {
+      'use strict';
+
+      const chapter = document.getElementById('chapter-3');
+      if (!chapter) return;
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const atlasGold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#f5db9e';
+      const material = Object.freeze({ hex: atlasGold, fill: '245,219,158' });
+      const panelStates = Object.freeze({
+        original: Object.freeze({ formState: 1, patternBehavior: 1 }),
+        amoForm: Object.freeze({ formState: 2, patternBehavior: 1 }),
+        avantgarde: Object.freeze({ formState: 3, patternBehavior: 4 })
+      });
+
+      const createSvgElement = (tag, attributes = {}) => {
+        const element = document.createElementNS(SVG_NS, tag);
+        Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, String(value)));
+        return element;
+      };
+
+      const appendPrimitive = (group, tag, attributes) => {
+        const element = createSvgElement(tag, attributes);
+        group.appendChild(element);
+        return element;
+      };
+
+      const generateHagiaSophiaGeometry = (panelState) => {
+        const { formState, patternBehavior } = panelState;
+        const geometry = createSvgElement('g', { 'data-form-state': formState });
+        const maxRadius = 140;
+        const ribs = 40;
+        const structuralEmphasis = 1;
+        let strokeWidth = 1.2;
+        let fillOpacity = 0;
+
+        if (structuralEmphasis === 1) {
+          strokeWidth *= 1.2;
+        } else if (structuralEmphasis === 2) {
+          fillOpacity = 0.05;
+        } else {
+          strokeWidth *= 0.6;
+          fillOpacity = 0.15;
+        }
+
+        const common = { stroke: material.hex, 'stroke-width': strokeWidth, opacity: 1 };
+        const drawCircle = (cx, cy, r, id) => appendPrimitive(geometry, 'circle', {
+          id, cx, cy, r, fill: fillOpacity > 0 ? `rgba(${material.fill},${fillOpacity})` : 'none', ...common
+        });
+        const drawLine = (x1, y1, x2, y2, id) => appendPrimitive(geometry, 'line', {
+          id, x1, y1, x2, y2, ...common
+        });
+        const drawPath = (d, id, customFill = false) => appendPrimitive(geometry, 'path', {
+          id, d, fill: customFill && fillOpacity > 0 ? `rgba(${material.fill},${fillOpacity * 1.5})` : 'none', ...common
+        });
+
+        if (formState === 1) {
+          const r0 = maxRadius * 0.08;
+          const r1 = maxRadius * 0.11;
+          const r2 = maxRadius * 0.14;
+          const r3 = maxRadius * 0.22;
+          const r4 = maxRadius * 0.28;
+          drawCircle(0, 0, r0, 'orig-c0');
+          drawCircle(0, 0, r1, 'orig-c1');
+          drawCircle(0, 0, r2, 'orig-c2');
+          drawCircle(0, 0, r3, 'orig-c3');
+          drawCircle(0, 0, r4, 'orig-c4');
+
+          for (let gear = 0; gear < 80; gear += 1) {
+            const angle = (gear * 360 / 80) * Math.PI / 180;
+            drawLine(r1 * Math.cos(angle), r1 * Math.sin(angle), r2 * Math.cos(angle), r2 * Math.sin(angle), `orig-gear-${gear}`);
+          }
+
+          for (let arch = 0; arch < ribs; arch += 1) {
+            const angleA = (arch * 360 / ribs) * Math.PI / 180;
+            const angleB = ((arch + 1) * 360 / ribs) * Math.PI / 180;
+            const middle = (angleA + angleB) / 2;
+            drawPath(`M ${r3 * Math.cos(angleA)} ${r3 * Math.sin(angleA)} Q ${r4 * Math.cos(middle)} ${r4 * Math.sin(middle)} ${r3 * Math.cos(angleB)} ${r3 * Math.sin(angleB)}`, `orig-arch-out-${arch}`);
+            drawPath(`M ${r4 * Math.cos(angleA)} ${r4 * Math.sin(angleA)} Q ${r3 * Math.cos(middle)} ${r3 * Math.sin(middle)} ${r4 * Math.cos(angleB)} ${r4 * Math.sin(angleB)}`, `orig-arch-in-${arch}`);
+          }
+
+          const windowInnerRadius = maxRadius * 0.77;
+          const windowOuterRadius = maxRadius * 0.92;
+          const outerRimA = maxRadius * 0.95;
+          const outerRimB = maxRadius * 0.98;
+          const ribWidth = maxRadius * 0.015;
+          drawCircle(0, 0, windowInnerRadius, 'orig-win-in');
+          drawCircle(0, 0, windowOuterRadius, 'orig-win-out');
+          drawCircle(0, 0, outerRimA, 'orig-rim-1');
+          drawCircle(0, 0, outerRimB, 'orig-rim-2');
+
+          for (let index = 0; index < ribs; index += 1) {
+            const angle = (index * 360 / ribs) * Math.PI / 180;
+            const ribTipRadius = r4 + maxRadius * 0.015;
+            const tipX = ribTipRadius * Math.cos(angle);
+            const tipY = ribTipRadius * Math.sin(angle);
+            const innerLeftX = r4 * Math.cos(angle) - ribWidth * Math.sin(angle);
+            const innerLeftY = r4 * Math.sin(angle) + ribWidth * Math.cos(angle);
+            const innerRightX = r4 * Math.cos(angle) + ribWidth * Math.sin(angle);
+            const innerRightY = r4 * Math.sin(angle) - ribWidth * Math.cos(angle);
+            const outerLeftX = windowInnerRadius * Math.cos(angle) - ribWidth * Math.sin(angle);
+            const outerLeftY = windowInnerRadius * Math.sin(angle) + ribWidth * Math.cos(angle);
+            const outerRightX = windowInnerRadius * Math.cos(angle) + ribWidth * Math.sin(angle);
+            const outerRightY = windowInnerRadius * Math.sin(angle) - ribWidth * Math.cos(angle);
+            drawPath(`M ${tipX} ${tipY} L ${innerLeftX} ${innerLeftY} L ${outerLeftX} ${outerLeftY} L ${outerRightX} ${outerRightY} L ${innerRightX} ${innerRightY} Z`, `orig-rib-${index}`, structuralEmphasis >= 2);
+
+            for (let square = 0; square < 12; square += 1) {
+              const squareRadius = r4 + maxRadius * 0.035 + square * ((windowInnerRadius - r4 - maxRadius * 0.07) / 12);
+              const halfWidth = maxRadius * 0.006;
+              const squareX = squareRadius * Math.cos(angle);
+              const squareY = squareRadius * Math.sin(angle);
+              drawPath(`M ${squareX - halfWidth} ${squareY - halfWidth} L ${squareX + halfWidth} ${squareY - halfWidth} L ${squareX + halfWidth} ${squareY + halfWidth} L ${squareX - halfWidth} ${squareY + halfWidth} Z`, `orig-sq-${index}-${square}`);
+            }
+
+            const nextAngle = ((index + 1) * 360 / ribs) * Math.PI / 180;
+            const middle = (angle + nextAngle) / 2;
+            const gap = (Math.PI * 2 / ribs) * 0.35;
+            const x1 = windowInnerRadius * Math.cos(middle - gap);
+            const y1 = windowInnerRadius * Math.sin(middle - gap);
+            const x2 = windowInnerRadius * Math.cos(middle + gap);
+            const y2 = windowInnerRadius * Math.sin(middle + gap);
+            const archStartRadius = windowOuterRadius - maxRadius * 0.035;
+            const x3 = archStartRadius * Math.cos(middle + gap);
+            const y3 = archStartRadius * Math.sin(middle + gap);
+            const x4 = archStartRadius * Math.cos(middle - gap);
+            const y4 = archStartRadius * Math.sin(middle - gap);
+            const topX = windowOuterRadius * Math.cos(middle);
+            const topY = windowOuterRadius * Math.sin(middle);
+            drawPath(`M ${x1} ${y1} L ${x4} ${y4} Q ${topX} ${topY} ${x3} ${y3} L ${x2} ${y2} Z`, `orig-win-${index}`);
+            drawLine(windowOuterRadius * Math.cos(angle), windowOuterRadius * Math.sin(angle), outerRimA * Math.cos(angle), outerRimA * Math.sin(angle), `orig-edge-${index}`);
+          }
+        } else if (formState === 2) {
+          drawCircle(0, 0, maxRadius * 0.20, 'amo-core1');
+          drawCircle(0, 0, maxRadius * 0.78, 'amo-core2');
+          for (let index = 0; index < ribs; index += 1) {
+            const angle = (index * 360 / ribs) * Math.PI / 180;
+            drawLine(maxRadius * 0.20 * Math.cos(angle), maxRadius * 0.20 * Math.sin(angle), maxRadius * 0.78 * Math.cos(angle), maxRadius * 0.78 * Math.sin(angle), `amo-rib-${index}`);
+            const nextAngle = ((index + 1) * 360 / ribs) * Math.PI / 180;
+            const middle = (angle + nextAngle) / 2;
+            drawCircle(maxRadius * 0.88 * Math.cos(middle), maxRadius * 0.88 * Math.sin(middle), maxRadius * 0.05, `amo-win-circ-${index}`);
+          }
+        } else {
+          const innerRadius = maxRadius * 0.06;
+          const outerRadius = maxRadius * 0.98;
+          const middleRadius = maxRadius * 0.55;
+          drawCircle(0, 0, innerRadius, 'avg-center-hole');
+
+          for (let index = 0; index < ribs; index += 1) {
+            const interval = patternBehavior === 1 ? 4 : (patternBehavior === 2 ? 2 : 1);
+            if (index % interval !== 0) continue;
+            const angleA = (index * 360 / ribs) * Math.PI / 180;
+            const angleB = ((index + 1) * 360 / ribs) * Math.PI / 180;
+            const twistTip = ((index + 6) * 360 / ribs) * Math.PI / 180;
+            const twistValley = ((index + 5.2) * 360 / ribs) * Math.PI / 180;
+            const innerAx = innerRadius * Math.cos(angleA);
+            const innerAy = innerRadius * Math.sin(angleA);
+            const innerBx = innerRadius * Math.cos(angleB);
+            const innerBy = innerRadius * Math.sin(angleB);
+            const tipX = outerRadius * Math.cos(twistTip);
+            const tipY = outerRadius * Math.sin(twistTip);
+            const valleyX = outerRadius * Math.cos(twistValley);
+            const valleyY = outerRadius * Math.sin(twistValley);
+            const controlTipX = middleRadius * Math.cos(angleA + 0.6);
+            const controlTipY = middleRadius * Math.sin(angleA + 0.6);
+            const controlValleyX = middleRadius * Math.cos(angleB + 0.6);
+            const controlValleyY = middleRadius * Math.sin(angleB + 0.6);
+            const outerMiddle = (twistTip + twistValley) / 2;
+            const controlOuterX = maxRadius * 0.90 * Math.cos(outerMiddle);
+            const controlOuterY = maxRadius * 0.90 * Math.sin(outerMiddle);
+            drawPath(`M ${innerAx} ${innerAy} Q ${controlTipX} ${controlTipY} ${tipX} ${tipY} Q ${controlOuterX} ${controlOuterY} ${valleyX} ${valleyY} Q ${controlValleyX} ${controlValleyY} ${innerBx} ${innerBy} Z`, `avg-blade-${index}`, structuralEmphasis >= 2);
+            drawPath(`M ${innerAx} ${innerAy} Q ${controlTipX} ${controlTipY} ${tipX} ${tipY}`, `avg-ridge-${index}`);
+          }
+        }
+
+        return geometry;
+      };
+
+      const renderGeometry = (selector, panelState) => {
+        const host = chapter.querySelector(selector);
+        if (!host) return;
+        const svg = createSvgElement('svg', {
+          viewBox: '0 0 400 400',
+          role: 'img',
+          'aria-label': `Hagia Sophia central dome geometry, state ${panelState.formState}`,
+          'data-radial-motion': 'synchronized'
+        });
+        const motionRoot = createSvgElement('g', { class: 'geometry-state-card__motion-root' });
+        const centered = createSvgElement('g', { transform: 'translate(200 200)' });
+        centered.appendChild(generateHagiaSophiaGeometry(panelState));
+        motionRoot.appendChild(centered);
+        svg.appendChild(motionRoot);
+        host.replaceChildren(svg);
+      };
+
+      renderGeometry('#atlas-geometry-state-1', panelStates.original);
+      renderGeometry('#atlas-geometry-state-2', panelStates.amoForm);
+      renderGeometry('#atlas-geometry-state-3', panelStates.avantgarde);
+      requestAnimationFrame(() => chapter.classList.add('geometry-motion-ready'));
+    })();
+  </script>
+</body>
+</html>

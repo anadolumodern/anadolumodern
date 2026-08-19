@@ -14,6 +14,16 @@
     gtag('js', new Date());
     gtag('config', 'G-65XJE64XW0');
   </script>
+  <script>
+    (() => {
+      const userAgent = navigator.userAgent;
+      const isMacSafari = /Macintosh/.test(userAgent)
+        && /Safari\//.test(userAgent)
+        && !/(?:Chrome|Chromium|CriOS|Edg|OPR)\//.test(userAgent);
+
+      if (isMacSafari) document.documentElement.classList.add('mac-safari');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -782,6 +792,33 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(2),
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(3) {
+      isolation: isolate;
+      background: #081322;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(2)::before,
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(3)::before {
+      z-index: 0;
+      inset: 0;
+      width: auto;
+      height: auto;
+      background:
+        linear-gradient(90deg, rgba(245, 219, 158, 0.72), transparent) 0 0 / 100% 1px no-repeat,
+        radial-gradient(circle at 100% 0%, rgba(8, 137, 186, 0.14), transparent 54%),
+        linear-gradient(135deg, rgba(14, 29, 49, 0.94), rgba(8, 19, 34, 0.88));
+      opacity: 1;
+      pointer-events: none;
+    }
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(2) > *,
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(3) > * {
+      position: relative;
+      z-index: 1;
+    }
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(2)::after,
+    .mac-safari #chapter-3 .geometry-state-card:nth-child(3)::after { z-index: 2; }
     .geometry-motion-ready .geometry-state-card__motion-root { animation: geometry-artistic-motion 24s linear infinite; }
     .geometry-state-card__state {
       color: var(--pearl);

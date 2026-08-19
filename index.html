@@ -384,6 +384,24 @@
     .amo-motion-field.amo-motion-unlocking .amo-motion-exit {
       animation: amo-motion-exit-unlock 220ms ease-in-out 760ms 1 both;
     }
+    .amo-motion-field.amo-motion-apple .amo-motion-converge,
+    .amo-motion-field.amo-motion-apple .amo-motion-node-halo,
+    .amo-motion-field.amo-motion-apple .amo-motion-node-core {
+      animation: none;
+    }
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-route,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-node-halo,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-node-core,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-trail,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-micro,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-head {
+      animation: none;
+    }
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-trail,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-micro,
+    .amo-motion-field.amo-motion-apple.amo-motion-unlocking .amo-motion-active-head {
+      opacity: 0;
+    }
 
     /* ═══════════════════════════════════════════════════════
        7. GATE CENTER BLOCK
@@ -1169,6 +1187,12 @@
     const submitBtn = document.getElementById('gate-submit');
     const errorEl   = document.getElementById('gate-error');
     const motionSvg = document.getElementById('amo-motion-svg');
+    const localMotionTest = ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+      new URLSearchParams(window.location.search).get('amo-motion-platform') === 'apple';
+    const isAppleMotionPlatform = localMotionTest ||
+      /Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let appleAmbientFrame = null;
 
     function degreesToRadians(degrees) {
       return degrees * Math.PI / 180;
@@ -1177,6 +1201,148 @@
     function smoothstep(value) {
       const t = Math.max(0, Math.min(1, value));
       return t * t * (3 - 2 * t);
+    }
+
+    function clamp01(value) {
+      return Math.max(0, Math.min(1, value));
+    }
+
+    function setAppleNodeState(core, halo, strength, settled = false) {
+      const pulse = clamp01(strength);
+      const scale = settled ? 1 : 1 + 0.35 * pulse;
+      core.style.opacity = (settled ? 0.42 : 0.18 + 0.82 * pulse).toFixed(3);
+      core.style.transform = `scale(${scale.toFixed(3)})`;
+      core.style.filter = pulse > 0.02 && !settled ? 'var(--amo-motion-node-filter)' : 'none';
+      halo.style.opacity = (settled ? 0.10 : 0.04 + 0.30 * pulse).toFixed(3);
+      halo.style.transform = `scale(${(settled ? 1 : 1 + 0.35 * pulse).toFixed(3)})`;
+    }
+
+    function stopAppleAmbientMotion() {
+      if (appleAmbientFrame !== null) {
+        cancelAnimationFrame(appleAmbientFrame);
+        appleAmbientFrame = null;
+      }
+      document.querySelectorAll('.amo-motion-converge').forEach(path => {
+        path.style.opacity = '0';
+      });
+    }
+
+    function startAppleAmbientMotion() {
+      const convergePaths = [
+        document.getElementById('amo-motion-converge-cw'),
+        document.getElementById('amo-motion-converge-ccw')
+      ];
+      const cores = Array.from(document.querySelectorAll('.amo-motion-node-core'));
+      const halos = Array.from(document.querySelectorAll('.amo-motion-node-halo'));
+      const pathMetrics = convergePaths.map(path => {
+        const length = path.getTotalLength();
+        const segment = length * 0.064;
+        path.style.strokeDasharray = `${segment.toFixed(3)} ${(length + segment).toFixed(3)}`;
+        return { path, length, travel: length - segment };
+      });
+      const cycleDuration = MOTION_CONFIG.activeDuration * 1000;
+      const startedAt = performance.now();
+
+      function render(now) {
+        const cycleSeconds = ((now - startedAt) % cycleDuration) / 1000;
+        const convergenceProgress = clamp01((cycleSeconds - 0.2) / 2.2);
+        const convergenceOpacity = cycleSeconds < 0.2 || cycleSeconds > 2.7
+          ? 0
+          : cycleSeconds <= 2.4
+            ? 0.88
+            : 0.88 * (1 - (cycleSeconds - 2.4) / 0.3);
+
+        pathMetrics.forEach(({ path, travel }) => {
+          path.style.strokeDashoffset = (-travel * convergenceProgress).toFixed(3);
+          path.style.opacity = convergenceOpacity.toFixed(3);
+        });
+
+        cores.forEach((core, index) => {
+          const localTime = cycleSeconds - MOTION_CONFIG.nodeStartTimes[index];
+          let strength = 0;
+          if (localTime >= 0 && localTime < 0.16) {
+            strength = smoothstep(localTime / 0.16);
+          } else if (localTime >= 0.16 && localTime < 0.86) {
+            strength = 1;
+          } else if (localTime >= 0.86 && localTime < 1.86) {
+            strength = 1 - smoothstep((localTime - 0.86) / 1);
+          }
+          setAppleNodeState(core, halos[index], strength);
+        });
+
+        appleAmbientFrame = requestAnimationFrame(render);
+      }
+
+      appleAmbientFrame = requestAnimationFrame(render);
+    }
+
+    function getRouteNodePositions(route, cores) {
+      const routeLength = route.getTotalLength();
+      const sampleCount = 320;
+      return cores.map(core => {
+        const targetX = Number(core.getAttribute('cx'));
+        const targetY = Number(core.getAttribute('cy'));
+        let nearestLength = 0;
+        let nearestDistance = Infinity;
+        for (let index = 0; index <= sampleCount; index += 1) {
+          const sampleLength = routeLength * index / sampleCount;
+          const point = route.getPointAtLength(sampleLength);
+          const distance = Math.hypot(point.x - targetX, point.y - targetY);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestLength = sampleLength;
+          }
+        }
+        return nearestLength / routeLength;
+      });
+    }
+
+    function runAppleUnlockMotion() {
+      const route = document.getElementById('amo-motion-route');
+      const cores = Array.from(document.querySelectorAll('.amo-motion-node-core'));
+      const halos = Array.from(document.querySelectorAll('.amo-motion-node-halo'));
+      const routeLength = route.getTotalLength();
+      const nodePositions = getRouteNodePositions(route, cores);
+      const routeDelay = 180;
+      const routeDuration = 640;
+      const motionDuration = 1160;
+      const startedAt = performance.now();
+
+      route.style.strokeDasharray = `${routeLength.toFixed(3)} ${(routeLength + 1).toFixed(3)}`;
+      route.style.strokeDashoffset = routeLength.toFixed(3);
+      route.style.opacity = '0';
+
+      return new Promise(resolve => {
+        function render(now) {
+          const elapsed = now - startedAt;
+          const routeProgress = clamp01((elapsed - routeDelay) / routeDuration);
+          route.style.strokeDashoffset = (routeLength * (1 - routeProgress)).toFixed(3);
+          route.style.opacity = routeProgress > 0 ? '0.82' : '0';
+
+          cores.forEach((core, index) => {
+            const distanceFromNode = routeProgress - nodePositions[index];
+            let strength = 0;
+            let settled = false;
+            if (distanceFromNode >= 0 && distanceFromNode < 0.09) {
+              strength = Math.sin(Math.PI * distanceFromNode / 0.09);
+            } else if (distanceFromNode >= 0.09) {
+              settled = true;
+            }
+            setAppleNodeState(core, halos[index], strength, settled);
+          });
+
+          if (elapsed < motionDuration) {
+            requestAnimationFrame(render);
+          } else {
+            route.style.strokeDashoffset = '0';
+            route.style.opacity = '0.82';
+            cores.forEach((core, index) => setAppleNodeState(core, halos[index], 0, true));
+            resolve();
+          }
+        }
+
+        requestAnimationFrame(render);
+      });
     }
 
     function ringMetrics(index) {
@@ -1347,10 +1513,20 @@
       buildRingField();
       buildActiveRing();
       buildUnlockRoute(buildRouteNodes());
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isAppleMotionPlatform && !reducedMotion) {
+        motionSvg.classList.add('amo-motion-apple');
+        startAppleAmbientMotion();
+      }
     }
 
     function startUnlockMotion() {
+      stopAppleAmbientMotion();
       motionSvg.classList.add('amo-motion-unlocking');
+      if (motionSvg.classList.contains('amo-motion-apple')) {
+        return runAppleUnlockMotion();
+      }
+      return null;
     }
 
     if (document.readyState === 'loading') {
@@ -1383,8 +1559,20 @@
     function unlock() {
       input.classList.add('is-unlocking');
       gate.classList.add('gate--unlock');
-      startUnlockMotion();
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const appleMotionCompletion = startUnlockMotion();
+
+      if (appleMotionCompletion && !reducedMotion) {
+        appleMotionCompletion.then(() => {
+          gate.classList.add('unlocking');
+          setTimeout(() => {
+            sessionStorage.setItem('amo_access', 'granted');
+            window.location.href = 'amo-landing.html';
+          }, 260);
+        });
+        return;
+      }
+
       const fadeDelay = reducedMotion ? 390 : 1160;
       const redirectDelay = reducedMotion ? 650 : MOTION_CONFIG.unlockDuration;
 

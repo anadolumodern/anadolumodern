@@ -1190,6 +1190,20 @@
   ═══════════════════════════════════════════════════════ -->
   <script>
     const ACCESS_KEY = 'amo2026vision';
+    let privateAccessGrantedTracked = false;
+
+    function trackPrivateAccessGranted() {
+      if (privateAccessGrantedTracked) return;
+      privateAccessGrantedTracked = true;
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'private_access_granted', {
+          access_type: 'private_access',
+          access_method: 'password'
+        });
+      }
+    }
+
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const MOTION_CONFIG = {
       viewBox: 780,
@@ -1728,6 +1742,7 @@
     }
 
     function unlock() {
+      trackPrivateAccessGranted();
       input.classList.add('is-unlocking');
       gate.classList.add('gate--unlock');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -651,15 +651,51 @@
       line-height: 1.7;
     }
 
-    /* Slide 01–07 titles — match Slide 08 title size */
+    /* Slide 01–08 titles — unified deck title size */
     #slide-1 .slide__title,
     #slide-2 .slide__title,
     #slide-3 .slide__title,
     #slide-4 .slide__title,
     #slide-5 .slide__title,
     #slide-6 .slide__title,
-    #slide-7 .slide__title {
+    #slide-7 .slide__title,
+    #slide-8 .slide__title {
       font-size: clamp(28px, 3vw, 40px);
+    }
+
+    #slide-7 .slide__title {
+      white-space: normal;
+      max-width: 720px;
+    }
+
+    .magnetic-terms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      max-width: 560px;
+      margin-top: 28px;
+      font-family: var(--ff-title);
+      font-size: clamp(8px, 0.85vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      line-height: 1.8;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      opacity: 0.86;
+    }
+
+    .magnetic-terms span {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .magnetic-terms span:not(:last-child)::after {
+      content: '·';
+      margin-left: 14px;
+      color: var(--gold-dim);
+      opacity: 0.8;
     }
 
     /* Slide 04 footnote — gold color */
@@ -675,20 +711,20 @@
       opacity: 0.78;
     }
 
-    /* Slide 07 category — Cinzel weight 500 */
-    #slide-7 .world-item__category {
+    /* Slide 08 category — Cinzel weight 500 */
+    #slide-8 .world-item__category {
       font-family: var(--ff-title);
       font-weight: 500;
     }
 
-    /* Slide 07 subtitle — strengthened */
-    #slide-7 .world-item__subtitle {
+    /* Slide 08 subtitle — strengthened */
+    #slide-8 .world-item__subtitle {
       font-weight: 500;
       color: var(--text-primary);
       opacity: 0.86;
     }
 
-    #slide-7 .world-item__desc {
+    #slide-8 .world-item__desc {
       font-weight: 300;
     }
 
@@ -813,6 +849,13 @@
       /* Three Worlds grid */
       .worlds-grid      { gap: 16px; }
       .world-item__name { font-size: clamp(10px, 2.8vw, 13px); }
+      .magnetic-terms {
+        gap: 6px 10px;
+        margin-top: 22px;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+      .magnetic-terms span:not(:last-child)::after { margin-left: 10px; }
       .gate__footer-copy { font-size: 8px; }
       .gate__footer { padding: 8px 20px 10px; gap: 4px; }
       .gate__footer-note { font-size: 7.5px; letter-spacing: 0.18em; }
@@ -847,24 +890,24 @@
       .gate__footer { padding-top: 3px; padding-bottom: 4px; gap: 1px; }
     }
   /* ═══════════════════════════════════════════════════
-     FINAL MICRO PATCH — SLIDE 07 ONLY
+     FINAL MICRO PATCH — SLIDE 08 ONLY
      Source of truth: current amo-investor.html
   ═══════════════════════════════════════════════════ */
 
-  /* Slide 07 — category labels must visibly render as Cinzel */
-  #slide-7 .world-item__category {
+  /* Slide 08 — category labels must visibly render as Cinzel */
+  #slide-8 .world-item__category {
     font-family: 'Cinzel', serif !important;
     font-weight: 600 !important;
     font-style: normal !important;
   }
 
-  /* Slide 07 — world names +2px */
-  #slide-7 .world-item__name {
+  /* Slide 08 — world names +2px */
+  #slide-8 .world-item__name {
     font-size: clamp(13px, 1.3vw, 16px) !important;
   }
 
-  /* FINAL PATCH — SLIDE 07 CATEGORY FONT ONLY */
-  #slide-7 .world-item__category {
+  /* FINAL PATCH — SLIDE 08 CATEGORY FONT ONLY */
+  #slide-8 .world-item__category {
     font-family: var(--ff-body) !important;
     font-size: 8.5px !important;
     font-weight: 500 !important;
@@ -875,8 +918,8 @@
     opacity: 0.78 !important;
   }
 
-  /* FINAL COLOR FIX — SLIDE 07 CATEGORY ONLY */
-  #slide-7 .world-item__category {
+  /* FINAL COLOR FIX — SLIDE 08 CATEGORY ONLY */
+  #slide-8 .world-item__category {
     color: var(--gold) !important;
   }
   </style>
@@ -1127,8 +1170,29 @@
           </g>
         </g>
 
-        <!-- ── S7: THREE WORLDS — three separate orbit systems ── -->
+        <!-- ── S7: AMO'S MAGNETIC FIELD — opening threshold / portal ── -->
         <g class="geo-layer" id="geo-s7">
+          <!-- Threshold portal frame -->
+          <rect x="160" y="160" width="280" height="480" stroke="#C9A84C" stroke-width="0.6" fill="none"/>
+          <!-- Inner arch -->
+          <path d="M 200 400 Q 200 200 300 200 Q 400 200 400 400" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
+          <rect x="200" y="400" width="200" height="200" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+          <!-- Outer radiating grandeur -->
+          <g style="transform-origin:300px 400px" class="rot-cw-slow">
+            <circle cx="300" cy="400" r="260" stroke="#C9A84C" stroke-width="0.4" stroke-dasharray="6 30" opacity="0.6"/>
+            <polygon points="300,140 520,510 80,510" stroke="#C9A84C" stroke-width="0.4" fill="none" opacity="0.5"/>
+          </g>
+          <g style="transform-origin:300px 400px" class="rot-ccw-med">
+            <circle cx="300" cy="400" r="210" stroke="#C9A84C" stroke-width="0.3" stroke-dasharray="3 20" opacity="0.5"/>
+          </g>
+          <!-- Central light column -->
+          <line x1="300" y1="80"  x2="300" y2="720" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 8" opacity="0.6"/>
+          <circle cx="300" cy="400" r="16" stroke="#C9A84C" stroke-width="0.6"/>
+          <circle cx="300" cy="400" r="5"  fill="#C9A84C"/>
+        </g>
+
+        <!-- ── S8: THREE WORLDS — three separate orbit systems ── -->
+        <g class="geo-layer" id="geo-s8">
           <!-- World 1: upper left orbit -->
           <g style="transform-origin:190px 260px" class="rot-cw-med">
             <circle cx="190" cy="260" r="90" stroke="#C9A84C" stroke-width="0.65" stroke-dasharray="4 20" opacity="0.9"/>
@@ -1325,10 +1389,34 @@
       </div>
     </section>
 
-    <!-- ── SLIDE 7: THE THREE CREATION WORLDS ── -->
+    <!-- ── SLIDE 7: AMO'S MAGNETIC FIELD ── -->
     <section class="slide" id="slide-7" aria-label="Section 7">
       <div class="slide__inner">
         <div class="slide__section-num">07</div>
+        <h2 class="slide__title slide__title--single">AMO’s Magnetic Field</h2>
+        <div class="slide__rule" aria-hidden="true"></div>
+        <div class="slide__body">
+          <p>AMO gives cultural memory a body.</p>
+          <p>It does not only create form.<br>It creates atmosphere, aura, ritual,<br>silence and desire.</p>
+          <p><em>A world begins when meaning becomes magnetic.</em></p>
+        </div>
+        <div class="magnetic-terms" aria-label="AMO magnetic field concepts">
+          <span>Aura</span>
+          <span>Myth</span>
+          <span>Ritual</span>
+          <span>Memory</span>
+          <span>Form</span>
+          <span>Silence</span>
+          <span>Desire</span>
+          <span>Depth</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 8: THE THREE CREATION WORLDS ── -->
+    <section class="slide" id="slide-8" aria-label="Section 8">
+      <div class="slide__inner">
+        <div class="slide__section-num">08</div>
         <h2 class="slide__title">The Three<br>Creation Worlds</h2>
         <div class="slide__rule" aria-hidden="true"></div>
         <div class="worlds-grid">
@@ -1381,8 +1469,11 @@
       <button class="nav-item" data-index="5" aria-label="Section 6: Anadolu Modern as a Cultural Luxury Maison">
         <span class="nav-num">06_</span>MAISON
       </button>
-      <button class="nav-item" data-index="6" aria-label="Section 7: Three Creation Worlds">
-        <span class="nav-num">07_</span>WORLDS
+      <button class="nav-item" data-index="6" aria-label="Section 7: AMO’s Magnetic Field">
+        <span class="nav-num">07_</span>MAGNETIC
+      </button>
+      <button class="nav-item" data-index="7" aria-label="Section 8: Three Creation Worlds">
+        <span class="nav-num">08_</span>WORLDS
       </button>
     </div>
   </nav>
@@ -1411,6 +1502,7 @@
       s5: document.getElementById('geo-s5'),
       s6: document.getElementById('geo-s6'),
       s7: document.getElementById('geo-s7'),
+      s8: document.getElementById('geo-s8'),
     };
     const WELCOME     = document.getElementById('screen-welcome');
     const BTN_BEGIN   = document.getElementById('btn-begin');

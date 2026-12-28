@@ -2484,6 +2484,23 @@
       text-shadow: 0 0 8px rgba(231, 201, 133, 0.12);
       text-wrap: balance;
     }
+    .creation-field__collections { container-type: inline-size; }
+    .creation-field__collections span {
+      display: block;
+      font-size: min(1em, 6.4cqw);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .creation-field__scope.creation-field__wearable {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .creation-field__wearable span {
+      padding-bottom: 0.55em;
+      margin-bottom: 0.55em;
+      border-bottom: 1px solid rgba(193, 156, 120, 0.15);
+    }
+
     .creation-field__scope {
       position: relative;
       z-index: 2;
@@ -2644,16 +2661,16 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       width: min(1180px, calc(100vw - clamp(54px, 8vw, 120px)));
       height: 100%;
       margin: 0 auto;
-      padding: clamp(24px, 4vh, 54px) 0 clamp(64px, 8vh, 92px);
+      text-align: center;
     }
-    .final-chapter__copy { max-width: min(760px, 74vw); opacity: 0; transform: translateY(18px); }
+    .final-chapter__copy { max-width: 100%; opacity: 0; transform: translateY(18px); }
     .final-chapter__index {
       margin: 0 0 16px;
-      color: var(--vs-camel);
+      color: var(--vs-oxide-brown);
       font-size: 8px;
       font-weight: 500;
       letter-spacing: 0.42em;
@@ -2697,7 +2714,7 @@
     }
     .chapter-ui__number { min-width: 45px; color: var(--vs-parchment); font-family: var(--ff-title); font-size: 10px; letter-spacing: 0.20em; }
     .chapter-ui__track { position: relative; flex: 1; height: 1px; background: rgba(236, 224, 199, 0.18); }
-    .chapter-ui__progress { position: absolute; inset: 0 auto 0 0; width: 12.5%; background: var(--vs-camel); transform-origin: left; transition: width 700ms var(--ease-luxury); }
+    .chapter-ui__progress { position: absolute; inset: 0 auto 0 0; width: calc(100% / 9); background: var(--vs-camel); transform-origin: left; transition: width 700ms var(--ease-luxury); }
     .chapter-ui__nav { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
     .chapter-ui__dot {
       display: grid;
@@ -3353,10 +3370,10 @@
       .final-chapter__inner {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
         width: calc(100vw - 44px);
         height: 100%;
-        padding: 18px 0 58px;
+        text-align: center;
       }
       .final-chapter__copy { width: 100%; max-width: none; }
       .final-chapter__index { margin-bottom: 12px; font-size: 7px; letter-spacing: 0.34em; }
@@ -3473,6 +3490,261 @@
       -webkit-text-fill-color: #C19C78 !important;
     }
 
+    /* Chapter VII · Ala */
+    .chapter.ala-chapter {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      --ala-gap: clamp(10px, 1.65vh, 20px);
+      padding: clamp(18px, 3.6vh, 42px) 0 29px;
+    }
+    .ala-chapter .memory-chapter__titlebar {
+      position: relative;
+      inset: auto;
+      margin: 0 auto;
+      transform: none;
+      padding: 0;
+    }
+    .ala-chapter .memory-chapter__deck { max-width: 100%; }
+    .ala-stage {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 39% minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+      margin-block: var(--ala-gap);
+      opacity: 0;
+      translate: 0 14px;
+    }
+    .ala-chapter.is-active .ala-stage { animation: memory-section-reveal 900ms var(--ease-luxury) 360ms forwards; }
+    .ala-identity {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      text-align: center;
+      padding: 0 2.25vw;
+      gap: 10px;
+    }
+    .ala-crane {
+      position: relative;
+      min-height: 0;
+      height: min(123%, calc(110% + 26px), 606px);
+      align-self: center;
+    }
+    .ala-crane :is(img,canvas) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .ala-captions { display: grid; align-items: center; }
+    .ala-piece {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 400ms ease;
+    }
+    .ala-piece[aria-hidden="false"] { visibility: visible; opacity: 1; }
+    .ala-piece .memory-detail__title { text-wrap: balance; }
+    .ala-gem {
+      display: inline-block;
+      width: 1px;
+      height: .82em;
+      margin: 0 .26em;
+      vertical-align: -.03em;
+      background: rgba(193,156,120,.72);
+    }
+    .ala-legend {
+      margin: 5px 0 0;
+      font: italic 400 clamp(16px, 1.32vw, 22px)/1.12 var(--ff-serif);
+      letter-spacing: .025em;
+      color: var(--vs-camel);
+    }
+    .ala-legend span, .ala-technique {
+      font: 500 9px/1.4 var(--ff-body);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--vs-camel);
+    }
+    .ala-legend span {
+      display: inline-block;
+      padding-left: 11px;
+      margin-left: 10px;
+      border-left: 1px solid rgba(193,156,120,.48);
+      vertical-align: middle;
+    }
+    .ala-material {
+      max-width: 590px;
+      margin: 9px auto 0;
+      font: 400 12px/1.46 var(--ff-body);
+      letter-spacing: .048em;
+      text-wrap: balance;
+      color: var(--vs-parchment);
+    }
+    .ala-material span { display: block; }
+    .ala-technique { margin-bottom: 4px; }
+    .ala-legend + .ala-material > span {
+      margin: 0;
+      font: 400 12px/20px var(--ff-body);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    .ala-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 11px auto 0;
+      color: var(--vs-camel);
+      font: 400 11px/1.25 var(--ff-body);
+      letter-spacing: .07em;
+    }
+    .ala-status::before, .ala-status::after {
+      content: "";
+      width: min(3vw, 46px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, currentColor);
+      opacity: .65;
+    }
+    .ala-status::after { transform: rotate(180deg); }
+    .ala-status strong {
+      font-weight: 500;
+      letter-spacing: .12em;
+      font-size: 9px;
+      text-transform: uppercase;
+      padding-right: 10px;
+      border-right: 1px solid rgba(193,156,120,.45);
+    }
+    .ala-rail {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.55vw, 32px);
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+    }
+    .ala-photo {
+      flex: none;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+      transform-origin: left center;
+      transition: opacity 600ms ease;
+    }
+    .ala-photo img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .ala-photo:not(:first-child) { height: 76%; opacity: .78; cursor: pointer; }
+    .ala-photo:nth-child(n+3) { height: 57%; opacity: .52; }
+    .ala-photo:nth-child(n+4) { height: 44%; opacity: .36; }
+    .ala-photo:hover { opacity: 1; }
+    .ala-photo:focus-visible { outline-offset: -3px; }
+    .ala-controls {
+      position: absolute;
+      right: clamp(22px, 4vw, 54px);
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      color: var(--vs-camel);
+      font: 400 11px var(--ff-body);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .14em;
+    }
+    .ala-controls span { margin-right: 9px; }
+    .ala-controls button, .ala-close {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      cursor: pointer;
+    }
+    .ala-controls button:hover, .ala-close:hover { color: var(--vs-camel); }
+    .ala-controls svg { width: 21px; fill: none; stroke: currentColor; }
+    .ala-controls [aria-pressed="true"] .ala-play,
+    .ala-controls [aria-pressed="false"] .ala-pause { display: none; }
+    .ala-viewer {
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 42px 12px 18px;
+      border: none;
+      color: var(--vs-parchment);
+      background: var(--vs-ink-black);
+    }
+    .ala-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .ala-viewer img { width: 100%; height: 100%; object-fit: contain; }
+    .ala-viewer p { margin: 12px 0 0; text-align: center; font: 400 15px var(--ff-title); }
+    .ala-close { position: absolute; top: 4px; right: 12px; font-size: 24px; }
+    @media (min-width: 721px) and (max-aspect-ratio: 6/5) {
+      .ala-stage { grid-template-columns: 43% 57%; }
+      .ala-rail { padding-bottom: 44px; }
+      .ala-photo { max-width: 96%; }
+      .ala-crane { max-height: 48vh; align-self: end; height: 100%; }
+    }
+    @media (max-width: 720px) {
+      .chapter.ala-chapter {
+        display: block;
+        height: calc(100% - 40px);
+        overflow-y: auto;
+        padding: 18px 0 16px;
+      }
+      .ala-chapter .memory-chapter__eyebrow { margin-bottom: 14px; }
+      .ala-chapter .memory-chapter__title { padding-inline: 24px; text-wrap: balance; }
+      .ala-stage {
+        grid-template-columns: 100%;
+        grid-template-rows: auto auto auto;
+        row-gap: 6px;
+        margin: 16px 17px 0;
+      }
+      .ala-rail { grid-row: 1; height: min(48dvh, 125vw); gap: 12px; }
+      .ala-photo { max-width: 94%; }
+      .ala-controls { position: static; grid-row: 2; justify-self: end; }
+      .ala-controls .ala-arrow { display: none; }
+      .ala-identity { grid-row: 3; padding: 0; gap: 16px; }
+      .ala-crane { grid-row: 2; height: 202px; }
+    }
+    @media (min-width: 721px) {
+      .architecture-chapter__subtitle { width: min(940px, 88vw); white-space: normal; text-wrap: balance; }
+    }
+    @media (min-width: 721px) and (max-height: 850px) {
+      .journey-chapter { --journey-text-w: clamp(46vw, 550px, 54vw); }
+      .journey-chapter__text-block { max-height: none; }
+      .memory-chapter__detail { padding-block: 6px; }
+      .memory-detail__language { min-height: 0; padding-block: 6px; margin-top: 10px; }
+      .memory-detail__bottle img { max-height: clamp(90px, calc(60vh - 325px), 164px); }
+      .memory-scent { padding-block: 3px; }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+      .memory-chapter__canvas { top: clamp(182px, 23vh, 216px); }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) and (max-height: 755px) {
+      .memory-detail__bottle { margin-top: 8px; }
+      .memory-detail__bottle img { max-height: 80px; }
+      .memory-detail__language { gap: 4px; margin-top: 6px; }
+    }
+    @media (max-width: 720px) {
+      .top-bar__logo { height: min(23px, 5.4vw); }
+      .sound-toggle { z-index: 501; top: calc(var(--top-h) / 2 - 17px); right: 90px; width: 34px; height: 34px; }
+      .chapter.memory-chapter:not(.ala-chapter), .chapter.creation-chapter { height: calc(100% - 36px); }
+    }
+    @media (max-width: 720px) and (max-height: 620px) {
+      .journey-chapter { overflow-y: auto; height: calc(100% - 36px); }
+      .journey-chapter__stage { height: auto; min-height: 100%; padding: 62px 0 32px; }
+      .journey-chapter__text-block { max-height: none; }
+    }
+    @media (max-height: 710px) and (orientation: landscape) {
+      .chapter-shell { overflow-y: auto; bottom: calc(var(--footer-h) + 40px); }
+      .chapter-deck { min-height: 660px; touch-action: pan-x pan-y; overscroll-behavior-y: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ala-photo, .ala-piece { transition: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
@@ -3547,7 +3819,7 @@
   </header>
 
   <main class="chapter-shell" aria-label="Via Serica chapters">
-    <div class="chapter-deck" id="chapter-deck" tabindex="0" aria-label="Eight chapter horizontal experience">
+    <div class="chapter-deck" id="chapter-deck" tabindex="0" aria-label="Nine chapter horizontal experience">
       <section class="chapter hero" id="chapter-1" aria-labelledby="chapter-1-title" data-chapter="1">
         <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
           <source src="viaserica_video_photo_chapters/chapter_hero_video_background_2.mp4" type="video/mp4" />
@@ -3834,7 +4106,7 @@
         </div>
 
         <header class="memory-chapter__titlebar">
-          <p class="memory-chapter__eyebrow">First Active Creation</p>
+          <p class="memory-chapter__eyebrow">Fine Fragrance</p>
           <h2 class="memory-chapter__title" id="chapter-6-title">VESTIGIA: THE SPIRITS OF THE ROUTE</h2>
           <div class="memory-chapter__deck">
             <p>Vestigia is the first active scent creation of Via Serica. It opens the two-thousand-year route through seven traveler memories.</p>
@@ -3882,7 +4154,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> FERGANA ROSE + WINE — FRUITY / MOIST</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -3903,7 +4175,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> WHITE LOTUS — MYSTICAL</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -3924,7 +4196,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> ICY VODKA + BAGHDAD MUSK — ICY AROMATIC / DARK</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -3945,7 +4217,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> MOUNTAIN AIR + BITTER WORMWOOD — GNOSTIC / MYSTICAL / COLD</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -3966,7 +4238,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> GOLDEN OSMANTHUS BLOSSOM + BLOOD ORANGE — ORIENTAL / SUMMER-SPICED / OPULENT</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -3987,7 +4259,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> SALTED MANGO + YLANG-YLANG — AQUATIC / TROPICAL / MOIST</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -4008,7 +4280,7 @@
 
               <div class="memory-detail__specs">
                 <p><strong>NOTE:</strong> TURKISH ROSE + ORRIS — AIRY / MYSTICAL / ELEGANT</p>
-                <p class="memory-detail__style"><strong>STYLE:</strong> FINE FRAGRANCE / GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
+                <p class="memory-detail__style"><strong>STYLE:</strong> GENDERLESS / GLOBAL ICON / 100% NATURAL OIL</p>
                 <p class="memory-detail__sizes"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-3 3v9h10v-9l-3-3V3M8 13h8" /></svg></span><span>35 ml / 50 ml / Discovery Set</span></p>
                 <p class="memory-detail__price"><span class="memory-detail__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V4h3.5L20 16.5 16.5 20 4 7.5Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg></span><span>Retail Price: $395 – $485</span></p>
               </div>
@@ -4025,7 +4297,117 @@
           </div>
         </div>
       </section>
-      <section class="chapter creation-chapter" id="chapter-7" aria-labelledby="chapter-7-title" data-chapter="7">
+      <section class="chapter memory-chapter ala-chapter" id="chapter-7" aria-labelledby="chapter-7-title" data-chapter="7">
+        <div class="memory-chapter__ambient" aria-hidden="true"></div>
+        <header class="memory-chapter__titlebar">
+          <p class="memory-chapter__eyebrow">HIGH JEWELLERY</p>
+          <h2 class="memory-chapter__title" id="chapter-7-title">ALA: THE WINGS OF THE ROUTE</h2>
+          <div class="memory-chapter__deck">
+            <p>Where Vestigia follows the footsteps of travellers, Ala takes flight with the crane.</p>
+            <p>An ancient symbol across Anatolia, Mesopotamia and Asia, this traveller connects civilisations.</p>
+            <p>Through its eyes, the landscapes of the Silk Road become sculptural jewellery.</p>
+          </div>
+        </header>
+        <div class="ala-stage">
+          <div class="ala-identity">
+            <div class="ala-crane" aria-hidden="true">
+              <img src="amo_jewelllery/turna_relief/turna_relief.png" alt="" loading="lazy" />
+              <canvas width="510" height="606" hidden></canvas>
+            </div>
+            <div class="ala-captions" aria-live="polite" aria-atomic="true">
+              <article class="ala-piece" aria-hidden="false" data-photo="turna_brooch_women.webp">
+                <h3 class="memory-detail__title">TURNA BROOCH</h3>
+                <p class="ala-legend">The Founding Icon of Via Serica<span>Women</span></p>
+                <p class="ala-material">
+                  <span class="ala-origin">Handcrafted with a rare red spinel from the legendary Kuh-i-Lal mines in the Pamir Mountains.</span>
+                  <span>Sculptural Rock Crystal from the Tian Shan Mountains</span>
+                  <span>Sculptural Brushed Rhodium &amp; Plated White Gold</span>
+                </p>
+                <p class="ala-status"><strong>Limited Edition of 7</strong> Price upon request</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_brooch_men.webp">
+                <h3 class="memory-detail__title">TURNA BROOCH</h3>
+                <p class="ala-legend">The Founding Icon of Via Serica<span>Men</span></p>
+                <p class="ala-material">
+                  <span class="ala-origin">Handcrafted with a rare red spinel from the legendary Kuh-i-Lal mines in the Pamir Mountains.</span>
+                  <span>Sculptural Brushed Rhodium &amp; Plated White Gold</span>
+                </p>
+                <p class="ala-status"><strong>Limited Edition of 7</strong> Price upon request</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_mountainpass.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> MOUNTAIN PASS</h3>
+                <p class="ala-material">Sculptural Gradient White Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_faultline.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> FAULT LINE</h3>
+                <p class="ala-material">Sculptural Gradient Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_bosphorus.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> BOSPHORUS</h3>
+                <p class="ala-material">Sculptural White Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_wind.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> WIND</h3>
+                <p class="ala-material">Sculptural Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_seki.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> SEKI</h3>
+                <p class="ala-material">Sculptural Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_riverroad.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> RIVER ROAD</h3>
+                <p class="ala-material"><span class="ala-technique">Traditional technique: Filigree</span> Sculptural Gradient White Gold &amp; Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_cocoonI.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> COCOON I</h3>
+                <p class="ala-material"><span class="ala-technique">Traditional technique: Filigree</span> Sculptural Titanium &amp; White Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_cocoonII.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> COCOON II</h3>
+                <p class="ala-material"><span class="ala-technique">Traditional technique: Filigree</span> Sculptural Titanium &amp; White Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_cocoonIIl.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> COCOON III</h3>
+                <p class="ala-material"><span class="ala-technique">Traditional technique: Filigree</span> Sculptural Titanium &amp; White Gold</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+              <article class="ala-piece" aria-hidden="true" data-photo="turna_cocoonsapphire.webp">
+                <h3 class="memory-detail__title">TURNA <span class="ala-gem" aria-hidden="true"></span> COCOON SAPPHIRE</h3>
+                <p class="ala-material"><span class="ala-technique">Traditional technique: Filigree</span> Sculptural Titanium, White Gold &amp; Ceylon Sapphire</p>
+                <p class="ala-status">Available for pre-order</p>
+              </article>
+            </div>
+          </div>
+          <div class="ala-rail" role="group" aria-label="Jewellery photographs"></div>
+          <div class="ala-controls">
+            <span>01 / 12</span>
+            <button type="button" class="ala-arrow" aria-label="Previous piece" data-step="-1">
+              <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M23 7H1l6-6M1 7l6 6"/></svg>
+            </button>
+            <button type="button" aria-label="Gallery autoplay" aria-pressed="true">
+              <svg viewBox="0 0 24 14" aria-hidden="true"><path class="ala-pause" d="M10 2v10M14 2v10"/><path class="ala-play" d="M9 2v10l8-5Z"/></svg>
+            </button>
+            <button type="button" class="ala-arrow" aria-label="Next piece" data-step="1">
+              <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h22l-6-6M23 7l-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <dialog class="ala-viewer" aria-label="Enlarged jewellery photograph">
+          <button type="button" class="ala-close" aria-label="Close photograph">×</button>
+          <img alt="" />
+          <p></p>
+        </dialog>
+      </section>
+
+      <section class="chapter creation-chapter" id="chapter-8" aria-labelledby="chapter-8-title" data-chapter="8">
         <div class="creation-chapter__ambient" aria-hidden="true"></div>
         <div class="creation-chapter__journey-bg" aria-hidden="true">
           <img src="viaserica_video_photo_chapters/journey2.png" alt="" />
@@ -4033,10 +4415,10 @@
 
         <div class="creation-chapter__inner">
           <div class="creation-chapter__header">
-            <h2 class="creation-chapter__title" id="chapter-7-title">THE FIRST FOUR CREATION FIELDS</h2>
-            <p class="creation-chapter__intro">Via Serica opens through scent, but its world is larger than perfume. The route can become something worn, carried, touched, unfolded, inhaled, collected and lived with.</p>
-            <p class="creation-chapter__intro creation-chapter__intro--secondary">The first four creation fields make the world tangible: scent as precious cargo, silk as wearable memory, travel objects as modern nomadic companions, and ritual pieces as private luxury for the journey.</p>
-            <p class="creation-chapter__seal">Together, they form the first commercial language of Via Serica: a luxury universe for the Modern Traveler.</p>
+            <h2 class="creation-chapter__title" id="chapter-8-title">THE FIRST FOUR CREATION FIELDS</h2>
+            <p class="creation-chapter__intro">The Via Serica route takes shape in forms that can be worn, carried, touched, unfurled, breathed in, collected and lived with.</p>
+            <p class="creation-chapter__intro creation-chapter__intro--secondary">Four founding creative domains give substance to this world: fragrance as precious cargo; silk and jewellery as wearable heritage; travel objects as companions to the modern nomad; and ritual pieces as a distinct luxury for the journey.</p>
+            <p class="creation-chapter__seal">Together, they establish the initial commercial language of Via Serica. A universe of luxury for the Modern Traveller.</p>
           </div>
 
           <div class="creation-chapter__matrix" aria-label="Via Serica first four creation fields">
@@ -4053,7 +4435,9 @@
                 </span>
                 <h3>THE SCENT LIBRARY</h3>
                 <p class="creation-field__subtitle">The Caravan’s Valuable Goods</p>
-                <p class="creation-field__scope">Series I - Vestigia: The Spirits of the Route.</p>
+                <p class="creation-field__scope creation-field__collections">
+                  <span>Vestigia: The Spirits of the Route</span>
+                </p>
               </button>
 
               <button class="creation-field creation-field--heritage" type="button" data-creation-field="1" aria-pressed="false">
@@ -4068,7 +4452,10 @@
                 </span>
                 <h3>WEARABLE HERITAGE</h3>
                 <p class="creation-field__subtitle">The Armor of Elegance</p>
-                <p class="creation-field__scope">Bursa Silk Armor, high jewelry, accessories. Travel and city elegance insignia.</p>
+                <p class="creation-field__scope creation-field__collections creation-field__wearable">
+                  <span>Ala: The Wings of the Route</span>
+                  Bursa Silk Armor, high jewelry, accessories. Travel and city elegance insignia.
+                </p>
               </button>
 
               <button class="creation-field creation-field--nomadic" type="button" data-creation-field="2" aria-pressed="false">
@@ -4119,7 +4506,7 @@
         </div>
 
       </section>
-      <section class="chapter final-chapter" id="chapter-8" aria-labelledby="chapter-8-title" data-chapter="8">
+      <section class="chapter final-chapter" id="chapter-9" aria-labelledby="chapter-9-title" data-chapter="9">
         <video class="final-chapter__video" id="final-chapter-video" muted loop playsinline preload="metadata" aria-hidden="true">
           <source src="viaserica_video_photo_chapters/roadremembers.mp4" type="video/mp4" />
         </video>
@@ -4128,14 +4515,8 @@
 
         <div class="final-chapter__inner">
           <div class="final-chapter__copy">
-            <h2 class="final-chapter__title" id="chapter-8-title">The Road Remembers.</h2>
-            <div class="final-chapter__poem" aria-label="Via Serica final coda">
-              <p>From Bursa’s cocoon to Asia’s living craft,</p>
-              <p>Via Serica does not end in arrival.</p>
-              <p class="final-chapter__return">It returns as memory,</p>
-              <p>as material,</p>
-              <p>as desire.</p>
-            </div>
+            <p class="final-chapter__index">VIA SERICA: THE GRAND ROUTE</p>
+            <h2 class="final-chapter__title" id="chapter-9-title">The Road Remembers.</h2>
           </div>
         </div>
       </section>
@@ -4143,7 +4524,7 @@
   </main>
 
   <div class="chapter-ui" aria-label="Chapter position">
-    <span class="chapter-ui__number" id="chapter-number">I / VIII</span>
+    <span class="chapter-ui__number" id="chapter-number">I / IX</span>
     <span class="chapter-ui__track" aria-hidden="true"><span class="chapter-ui__progress" id="chapter-progress"></span></span>
     <nav class="chapter-ui__nav" aria-label="Go to chapter">
       <button class="chapter-ui__dot is-active" type="button" data-go="0" aria-label="Chapter I" aria-current="true"></button>
@@ -4154,6 +4535,7 @@
       <button class="chapter-ui__dot" type="button" data-go="5" aria-label="Chapter VI"></button>
       <button class="chapter-ui__dot" type="button" data-go="6" aria-label="Chapter VII"></button>
       <button class="chapter-ui__dot" type="button" data-go="7" aria-label="Chapter VIII"></button>
+      <button class="chapter-ui__dot" type="button" data-go="8" aria-label="Chapter IX"></button>
     </nav>
   </div>
 
@@ -4171,7 +4553,7 @@
       <p class="experience-gate__kicker">An Anadolu Modern® Creation World</p>
       <h2 class="experience-gate__title" id="gate-title">VIA SERICA: THE GRAND ROUTE</h2>
       <button class="experience-gate__button" id="start-experience" type="button"><span>Start Experience</span></button>
-      <p class="experience-gate__hint">A horizontal journey in eight chapters.</p>
+      <p class="experience-gate__hint">A horizontal journey in nine chapters.</p>
     </div>
   </div>
 
@@ -4187,6 +4569,156 @@
   <audio id="via-serica-audio" preload="none">
     <source src="viaserica_video_photo_chapters/via-serica-soundscape.mp3" type="audio/mpeg" />
   </audio>
+
+  <script>
+    (() => {
+      const chapter = document.querySelector('.ala-chapter');
+      const rail = chapter.querySelector('.ala-rail');
+      const pieces = [...chapter.querySelectorAll('.ala-piece')];
+      const controls = chapter.querySelector('.ala-controls');
+      const play = controls.querySelector('[aria-pressed]');
+      const viewer = chapter.querySelector('.ala-viewer');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const count = pieces.length;
+      let index = 0, timer, gesture, active = false, auto = !reduced.matches;
+      const running = () => active && !document.hidden && !viewer.open;
+
+      function schedule() {
+        clearTimeout(timer);
+        play.setAttribute('aria-pressed', String(auto));
+        if (running() && auto && !gesture) timer = setTimeout(() => move(1), 10000);
+      }
+
+      function photograph(i) {
+        const button = document.createElement('button');
+        const image = new Image();
+        button.type = 'button';
+        button.className = 'ala-photo';
+        button.dataset.index = i;
+        image.alt = pieces[i].querySelector('h3').textContent + (i < 2 ? ' · ' + (i ? 'Men' : 'Women') : '');
+        image.draggable = false;
+        image.src = 'amo_jewelllery/galeri_photo/' + pieces[i].dataset.photo;
+        button.append(image);
+        return button;
+      }
+
+      function move(delta, manual = false) {
+        if (manual) auto = false;
+        index = (index + delta + count) % count;
+        const previous = [...rail.children];
+        const bounds = new Map(previous.map(card => [card, card.getBoundingClientRect()]));
+        const cards = Array.from({length: 4}, (_, slot) => {
+          const i = (index + slot) % count;
+          const card = previous.find(el => Number(el.dataset.index) === i) || photograph(i);
+          card.setAttribute('aria-label', (slot ? 'Select ' : 'Enlarge ') + card.firstChild.alt);
+          return card;
+        });
+        const focusPhoto = rail.contains(document.activeElement);
+        rail.replaceChildren(...cards);
+        if (focusPhoto) cards[0].focus({preventScroll: true});
+        if (delta && !reduced.matches) {
+          cards.forEach(card => {
+            const from = bounds.get(card);
+            const to = card.getBoundingClientRect();
+            const dx = from ? from.left - to.left : Math.sign(delta) * to.width;
+            const scale = from ? from.height / to.height : 1;
+            card.animate([
+              {transform: 'translateX(' + dx + 'px) scale(' + scale + ')', opacity: from ? 1 : 0},
+              {transform: 'none', opacity: getComputedStyle(card).opacity}
+            ], {duration: 720, easing: 'cubic-bezier(.22,1,.36,1)'});
+          });
+        }
+        pieces.forEach((piece, i) => piece.setAttribute('aria-hidden', String(i !== index)));
+        controls.querySelector('span').textContent = String(index + 1).padStart(2, '0') + ' / ' + count;
+        schedule();
+      }
+
+      controls.querySelectorAll('[data-step]').forEach(button => {
+        button.onclick = () => move(Number(button.dataset.step), true);
+      });
+      play.onclick = () => { auto = !auto; schedule(); };
+      // Keep gallery gestures local to the rail, leaving the rest of the chapter draggable.
+      for (const area of [controls, rail, viewer]) {
+        area.addEventListener('pointerdown', e => e.stopPropagation());
+        area.addEventListener('keydown', e => {
+          e.stopPropagation();
+          if (!viewer.open && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            move(e.key === 'ArrowLeft' ? -1 : 1, true);
+          }
+        });
+      }
+      let swiped = false;
+      rail.onpointerdown = e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        gesture = e;
+        swiped = false;
+        e.target.setPointerCapture(e.pointerId);
+        schedule();
+      };
+      rail.onpointercancel = () => { gesture = null; schedule(); };
+      rail.onpointerup = e => {
+        if (!gesture || gesture.pointerId !== e.pointerId) return;
+        const dx = e.clientX - gesture.clientX, dy = e.clientY - gesture.clientY;
+        gesture = null;
+        swiped = Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy);
+        if (swiped) move(dx < 0 ? 1 : -1, true);
+        else schedule();
+      };
+      rail.onclick = e => {
+        const card = e.target.closest('.ala-photo');
+        if (!card || (swiped && e.detail)) return;
+        const delta = (Number(card.dataset.index) - index + count) % count;
+        if (delta) return move(delta, true);
+        viewer.querySelector('img').src = card.firstChild.src;
+        viewer.querySelector('p').textContent = card.firstChild.alt;
+        viewer.showModal();
+        sync();
+      };
+      viewer.querySelector('button').onclick = () => viewer.close();
+      viewer.onclose = () => { sync(); schedule(); };
+
+      // Only the free silk ends move. Each narrow strip is anchored at the feather edge.
+      const crane = chapter.querySelector('.ala-crane img');
+      const canvas = chapter.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      let frame, last = 0;
+      function wind(now) {
+        frame = requestAnimationFrame(wind);
+        if (now - last < 20) return;
+        last = now;
+        const t = now / 1000;
+        ctx.clearRect(0, 0, 510, 606);
+        ctx.drawImage(crane, 166, 0, 344, 606, 166, 0, 344, 606);
+        ctx.drawImage(crane, 0, 0, 166, 310, 0, 0, 166, 310);
+        for (let x = 0; x < 166; x++) {
+          const freedom = (1 - x / 166) ** 1.7;
+          const phase = t * 1.42 + x * .009;
+          const gust = Math.max(0, Math.sin(phase * .91) + .48 * Math.sin(phase * 1.57));
+          const lift = freedom * (27 * gust + 4 * Math.sin(phase * 3));
+          ctx.drawImage(crane, x, 310, 1, 296, x, 310 - lift, 1, 296);
+        }
+      }
+      function sync() {
+        const entered = chapter.classList.contains('is-active');
+        if (entered !== active) {
+          active = entered;
+          gesture = null;
+          if (active) move(-index);
+        }
+        cancelAnimationFrame(frame);
+        canvas.hidden = !ctx || !running() || reduced.matches || !crane.naturalWidth;
+        crane.hidden = !canvas.hidden;
+        if (!canvas.hidden) wind(performance.now() + 34);
+        schedule();
+      }
+      crane.onload = sync;
+      reduced.onchange = () => { auto = !reduced.matches; sync(); };
+      document.addEventListener('visibilitychange', sync);
+      new MutationObserver(sync).observe(chapter, {attributes: true, attributeFilter: ['class']});
+      sync();
+    })();
+  </script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
   <script>
@@ -5047,7 +5579,7 @@
       const progress = document.getElementById('chapter-progress');
       const dots = [...document.querySelectorAll('.chapter-ui__dot')];
       const chapters = [...document.querySelectorAll('.chapter')];
-      const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+      const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let active = 0;
       let wheelLock = false;
@@ -5127,8 +5659,9 @@
           }
         }
         if (next === active && number.textContent) return;
+        if (deck.parentElement.scrollTop) deck.parentElement.scrollTop = 0;
         active = next;
-        number.textContent = `${roman[active]} / VIII`;
+        number.textContent = `${roman[active]} / IX`;
         progress.style.width = `${((active + 1) / chapters.length) * 100}%`;
         dots.forEach((dot, index) => {
           dot.classList.toggle('is-active', index === active);
@@ -5153,6 +5686,9 @@
         if (!gate.classList.contains('is-dismissed')) return;
         if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
         const activeChapter = chapters[active];
+        const shell = deck.parentElement;
+        if (shell.scrollHeight > shell.clientHeight + 2 &&
+            (event.deltaY > 0 ? shell.scrollTop + shell.clientHeight < shell.scrollHeight - 1 : shell.scrollTop > 0)) return;
         if (window.innerWidth <= 720 && activeChapter && activeChapter.scrollHeight > activeChapter.clientHeight + 2) {
           const atTop = activeChapter.scrollTop <= 1;
           const atBottom = activeChapter.scrollTop + activeChapter.clientHeight >= activeChapter.scrollHeight - 1;
